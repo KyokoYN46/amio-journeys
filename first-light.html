@@ -1,398 +1,143 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-AU">
 <head>
-<title>AMIO First Light</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AMIO First Light">
-<style>tw-story {
-	background-color: #bcc3a2;
-	color: #faf8f3;
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-	font-size: 1.2em;
-	line-height: 1.6;
-}
-
-tw-link {
-	color: #faf8f3;
-	text-decoration: underline;
-	font-weight: bold;
-}
-
-tw-link:hover {
-	opacity: 0.8;
-}
-
-.dev-note {
-	background-color: rgba(250, 248, 243, 0.1);
-	border-left: 4px solid #faf8f3;
-	padding: 10px;
-	margin: 20px 0;
-	font-size: 0.9em;
-	font-style: italic;
-	color: #faf8f3;
-}</style>
-<script>document.addEventListener('DOMContentLoaded', () => {
-    const storyData = document.querySelector('tw-storydata');
-    if (!storyData) return;
-
-    const startNodeId = storyData.getAttribute('startnode');
-    const passages = Array.from(storyData.querySelectorAll('tw-passagedata'));
-    const passageMap = new Map(passages.map(p => [p.getAttribute('name'), p]));
-    const pidMap = new Map(passages.map(p => [p.getAttribute('pid'), p]));
-
-    const twStory = document.createElement('tw-story');
-    document.body.appendChild(twStory);
-
-    const baseStyle = document.createElement('style');
-    baseStyle.textContent = `
-        body { margin: 0; padding: 0; background-color: inherit; color: inherit; overflow-x: hidden; }
-        tw-story { display: block; padding: 10% 5%; min-height: 100vh; box-sizing: border-box; max-width: 600px; margin: 0 auto; }
-        tw-passage { display: block; animation: fadeIn 0.6s ease; white-space: pre-wrap; }
-        tw-link { cursor: pointer; display: block; margin-top: 20px; text-decoration: underline; font-weight: bold; }
-        tw-link:hover { opacity: 0.7; }
-        
-        .interactive-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.2); }
-        input[type="text"], textarea { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid currentColor; color: inherit; padding: 12px; border-radius: 8px; font-size: 1em; margin-bottom: 10px; box-sizing: border-box; }
-        
-        .breathing-circle { width: 150px; height: 150px; border-radius: 50%; border: 2px solid currentColor; margin: 40px auto; display: flex; align-items: center; justify-content: center; position: relative; }
-        .breathing-circle::after { content: ''; width: 100%; height: 100%; border-radius: 50%; background: currentColor; opacity: 0.2; position: absolute; animation: breathe 14s infinite ease-in-out; }
-        .breathing-text { position: relative; z-index: 1; font-weight: bold; }
-        
-        @keyframes breathe {
-            0%, 100% { transform: scale(0.6); } /* In 4s */
-            28% { transform: scale(1); } /* Hold 4s */
-            57% { transform: scale(1); } /* Out 6s */
-            100% { transform: scale(0.6); }
-        }
-
-        .fade-out { animation: fadeOutText 2s forwards; }
-        @keyframes fadeOutText { to { opacity: 0; transform: translateY(-20px); } }
-
-        .audio-player { display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 30px; }
-        .play-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    `;
-    document.head.appendChild(baseStyle);
-
-    function showPassage(nameOrPid) {
-        let passage = passageMap.get(nameOrPid) || pidMap.get(nameOrPid);
-        if (!passage) return;
-
-        twStory.innerHTML = '';
-        const twPassage = document.createElement('tw-passage');
-        let content = passage.textContent;
-
-        // Process Interactive Components
-        content = content.replace(/\[input:(.*?)\]/g, '<div class="interactive-box"><input type="text" placeholder="$1"></div>');
-        
-        content = content.replace(/\[breathing\]/g, `
-            <div class="breathing-circle">
-                <div class="breathing-text" id="breathe-label">Breathe</div>
-            </div>
-        `);
-
-        content = content.replace(/\[audio:(.*?)\]/g, `
-            <div class="audio-player">
-                <div class="play-btn">▶</div>
-                <span>Playing $1...</span>
-            </div>
-        `);
-
-        content = content.replace(/\[fade-input:(.*?)\]/g, `
-            <div class="interactive-box" id="fade-box">
-                <textarea id="fade-text" placeholder="$1"></textarea>
-                <tw-link id="release-btn">Release this thought</tw-link>
-            </div>
-        `);
-
-        // Handle Links
-        content = content.replace(/\[\[(.*?)(?:->|\|)(.*?)\]\]/g, (match, text, target) => {
-            return `<tw-link data-target="${target.trim()}">${text.trim()}</tw-link>`;
-        });
-        content = content.replace(/\[\[(.*?)\]\]/g, (match, target) => {
-            if (target.includes('tw-link')) return match;
-            return `<tw-link data-target="${target.trim()}">${target.trim()}</tw-link>`;
-        });
-
-        twPassage.innerHTML = content;
-        twStory.appendChild(twPassage);
-
-        // Logic for Breathing
-        const label = document.getElementById('breathe-label');
-        if (label) {
-            let phase = 0;
-            const phases = [
-                { text: "Breathe In", duration: 4000 },
-                { text: "Hold", duration: 4000 },
-                { text: "Breathe Out", duration: 6000 }
-            ];
-            const updateBreathe = () => {
-                label.textContent = phases[phase].text;
-                setTimeout(() => {
-                    phase = (phase + 1) % 3;
-                    updateBreathe();
-                }, phases[phase].duration);
-            };
-            updateBreathe();
-        }
-
-        // Logic for Fade Input
-        const releaseBtn = document.getElementById('release-btn');
-        const fadeText = document.getElementById('fade-text');
-        if (releaseBtn && fadeText) {
-            releaseBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                fadeText.classList.add('fade-out');
-                setTimeout(() => {
-                    showPassage(releaseBtn.getAttribute('data-target'));
-                }, 2000);
-            });
-        }
-
-        // Add event listeners to links
-        twPassage.querySelectorAll('tw-link').forEach(link => {
-            if (link.id === 'release-btn') return;
-            link.addEventListener('click', () => {
-                showPassage(link.getAttribute('data-target'));
-                window.scrollTo(0, 0);
-            });
-        });
-    }
-
-    showPassage(startNodeId);
-});
-</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#233d32" />
+<meta name="description" content="AMIO First Light — an interactive ritual for a gentler beginning." />
+<title>First Light · AMIO Journeys</title>
+<style>
+:root{--forest:#233d32;--forest2:#345343;--sage:#7e9a82;--cream:#f8f7f1;--paper:#fffefa;--ink:#283a30;--quiet:#64736a;--line:#dce5dc;--gold:#e2bd80;--shadow:0 18px 50px rgba(32,59,41,.09)}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--cream)}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -18%,#fff9e7 0%,#f8f7f1 47%,#f1f4ed 100%);min-height:100svh}
+button,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #a3bda5;outline-offset:3px}
+.shell{max-width:760px;margin:auto;padding:25px 22px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{color:var(--forest);font-size:20px;font-weight:650;letter-spacing:.26em;line-height:1}
+.brand small{display:block;letter-spacing:.20em;font-size:9px;font-weight:500;margin-top:11px}
+.toplink{font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--forest2);padding:9px 12px;border-radius:25px}
+.progress-track{height:3px;background:#e6eadf;border-radius:4px;overflow:hidden;margin-bottom:28px}
+.progress{height:100%;width:15%;background:#93aa91;transition:width .35s ease}
+.hero{position:relative;height:175px;border-radius:15px 15px 0 0;overflow:hidden;background:linear-gradient(180deg,#e6eddf 0%,#f3e9ce 69%,#f5eade 100%)}
+.hero:after{content:"";position:absolute;inset:auto -10% 0 -10%;height:57px;background:#d4ded1;border-radius:55% 55% 0 0 / 90% 90% 0 0;transform:translateY(14px)}
+.hero:before{content:"";position:absolute;inset:auto -3% -16px -3%;height:52px;background:#b4c7b4;border-radius:60% 45% 0 0 / 100% 100% 0 0;z-index:2;opacity:.74}
+.sun{height:95px;width:95px;border-radius:50%;position:absolute;left:50%;top:32px;transform:translateX(-50%);background:#f8dc9a;box-shadow:0 0 55px 30px rgba(255,240,177,.65)}
+.sun-haze{position:absolute;width:240px;height:100px;left:50%;bottom:12px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(251,244,207,.8),transparent 65%)}
+.hero-label{position:absolute;z-index:3;left:26px;bottom:14px;color:#294b3b;font-size:10px;letter-spacing:.18em;font-weight:700}
+.sheet{background:var(--paper);border:1px solid #e7e9e1;border-top:none;border-radius:0 0 15px 15px;box-shadow:var(--shadow);padding:33px clamp(23px,6vw,57px) 31px}
+.eyebrow{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.18em;color:#829580;margin:0 0 10px}
+h1{font:normal clamp(30px,5vw,42px)/1.19 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 24px;color:var(--forest)}
+.story{margin-bottom:24px;white-space:normal}
+.story p{margin:0 0 15px;font-size:16px;line-height:1.83}
+.story p:last-child{margin-bottom:0}
+.story p:first-child{font-size:17px}
+.input-section{margin:23px 0 18px;padding:19px 19px 17px;border:1px solid var(--line);background:#f7f9f4;border-radius:13px}
+.input-label{display:block;color:var(--forest);font-size:14px;font-weight:600;line-height:1.5;margin-bottom:11px}
+.optional{color:#87958b;font-size:11px;font-weight:500;margin-left:5px}
+textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #cad7c9;padding:13px 14px;border-radius:9px;background:#fff;color:var(--ink);line-height:1.65;font-size:14px}
+textarea::placeholder{color:#8e9c92}
+.field-hint{color:#819184;font-size:11px;margin-top:9px}
+.choice-group{display:flex;flex-direction:column;gap:11px;margin-top:20px}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #d7e2d5;border-radius:9px;background:#f9faf7;padding:13px 17px;color:#345342;transition:background .15s,border-color .15s,transform .15s}
+.choice:hover{background:#eaf1e7;border-color:#9cb59c;transform:translateY(-1px)}
+.choice.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+.choice.primary:hover{background:#335844}
+.arrow{font-size:20px;font-weight:300;line-height:1}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+.nav button,.minor-btn{font-size:12px;color:var(--forest2);background:none;border:none;text-decoration:underline;text-decoration-color:#aebcb0;text-underline-offset:4px;padding:4px}
+.page-foot{margin-top:22px;text-align:center;font-size:11px;line-height:1.7;color:#87968a}
+.ending-card{background:#eff4eb;border-radius:12px;padding:18px 20px;margin:0 0 24px;border:1px solid #d9e5d7}
+.ending-card small{display:block;letter-spacing:.1em;color:#6d866f;text-transform:uppercase;font-size:10px;font-weight:700}
+.ending-card strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;color:#284f39;margin-top:5px}
+.finish-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.finish-actions button{border-radius:9px;padding:11px 14px;background:#f2f5ef;color:var(--forest);border:1px solid #ccdacb;font-size:13px}
+.finish-actions .main{background:var(--forest);border-color:var(--forest);color:white}
+#message{min-height:20px;font-size:12px;color:#587b5a;margin-top:9px}
+.breath-card{border:1px solid #e1e8db;border-radius:12px;padding:18px 16px;background:#fbfcf8;margin:12px 0 19px;text-align:center}
+.breath-circle{width:89px;height:89px;border-radius:50%;background:radial-gradient(circle at 42% 36%,#dbe9d5,#8da98e);margin:14px auto 12px;transform:scale(.8);transition:transform 2s ease-in-out;box-shadow:0 0 0 9px rgba(166,195,161,.12)}
+.breath-timer{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.08em;color:#47674e}
+.breath-caption{font-size:12px;color:var(--quiet)}
+.breath-action{border:1px solid #cedccc;border-radius:20px;padding:7px 17px;background:#fff;color:#345342;font-size:13px;margin-top:12px}
+@media(max-width:500px){.shell{padding:18px 12px 30px}.top{margin:0 5px 17px}.hero{height:142px}.sun{height:77px;width:77px;top:26px}.sheet{padding:28px 22px}.story p{font-size:15px}.input-section{padding:16px 13px}.choice{padding:13px 14px}.nav{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
 </head>
 <body>
-<tw-storydata name="AMIO First Light" startnode="1" creator="Manus" creator-version="1.0.0" ifid="b2c3d4e5-f6a7-4890-b1c2-d3e4f5a6b7c8" format="Harlowe" format-version="3.3.9" options="" hidden>
-<style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
-	background-color: #bcc3a2;
-	color: #faf8f3;
-	font-family: &#x27;Segoe UI&#x27;, Tahoma, Geneva, Verdana, sans-serif;
-	font-size: 1.2em;
-	line-height: 1.6;
+<div class="shell">
+<header class="top"><div class="brand" aria-label="AMIO">AMIO<small>WHERE COMFORT TAKES FORM</small></div><button class="toplink" id="clearTop" type="button">Clear my responses</button></header>
+<div class="progress-track" aria-hidden="true"><div class="progress" id="progress"></div></div>
+<div class="hero" aria-hidden="true"><div class="sun-haze"></div><div class="sun"></div><div class="hero-label">AMIO JOURNEYS · FIRST LIGHT</div></div>
+<main class="sheet" id="main" aria-live="polite" aria-atomic="true"></main>
+<div class="page-foot">A quiet moment for you. No right words, no wrong answers.<br />Your writing stays in this browser tab. Nothing is sent to AMIO.</div>
+</div>
+<script id="journey-data" type="application/json">{"Start": {"title": "Start", "lines": ["☀️ Good morning.", "How are you meeting the morning?"], "choices": [{"label": "I woke up feeling anxious.", "next": "Anxious Morning"}, {"label": "I feel tired and unmotivated.", "next": "Low Energy Morning"}, {"label": "My day already feels overwhelming.", "next": "Overwhelming Schedule"}, {"label": "I need confidence for something ahead.", "next": "Need Courage"}, {"label": "I feel okay—I want to begin gently.", "next": "Gentle Beginning"}], "fields": [{"id": "reflection", "label": "Anything you would like to name before we begin?", "placeholder": "You can begin without writing anything."}]}, "Anxious Morning": {"title": "Anxious Morning", "lines": ["Waking up already bracing for the day is exhausting before it's even started.", "The Owl is here, same as always. No rush in her at all.", "\"We don't have to solve today right now,\" she says. \"Just this next minute.\"", "Would you like to..."], "choices": [{"label": "Ground yourself with me.", "next": "Grounding Exercise"}, {"label": "Breathe slowly for two minutes.", "next": "Morning Breathing"}, {"label": "Choose one small step forward.", "next": "First Step"}], "fields": [{"id": "reflection", "label": "What is on your mind this morning?", "placeholder": "There is no need to find the right words."}]}, "Grounding Exercise": {"title": "Grounding Exercise", "lines": ["Let's come back into the room for a moment.", "Notice three things you can see around you right now.", "Notice two things you can hear.", "Notice one thing you can feel — the weight of the blanket, the cool air, your feet on the floor.", "You're here. It's morning. That's all that's true right now."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What three things can you see, two things can you hear, and one thing can you feel?", "placeholder": "Write what you noticed, if you would like."}]}, "Morning Breathing": {"title": "Morning Breathing", "lines": ["Breathe in gently. Four counts.", "Hold, without straining. Four counts.", "Breathe out, longer than the breath in. Six counts.", "Let's stay here a little longer, no need to rush into the day yet."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "How do you feel after making space to breathe?", "placeholder": "A word or a sentence is enough."}]}, "First Step": {"title": "First Step", "lines": ["You don't need the whole day figured out.", "Just the very first, smallest thing.", "What's one small thing you could do in the next ten minutes? Just that. Nothing after it yet."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What is one small thing you could do in the next ten minutes?", "placeholder": "My first small step is…"}]}, "Low Energy Morning": {"title": "Low Energy Morning", "lines": ["Some mornings the body just hasn't caught up to being awake yet. That's alright.", "The Bear stretches slowly beside you, taking his time about it.", "\"No need to leap into anything,\" he says. \"Let's just start moving, gently.\"", "Would you like to..."], "choices": [{"label": "Move gently with me.", "next": "Body Wake Up"}, {"label": "Listen to something brighter.", "next": "Bright Audio"}, {"label": "Do one small act of care.", "next": "Act Of Care"}], "fields": [{"id": "reflection", "label": "What might make this morning a little easier?", "placeholder": "Perhaps something simple or familiar."}]}, "Body Wake Up": {"title": "Body Wake Up", "lines": ["Roll your shoulders back, slowly, a few times.", "Stretch your arms up, as far as feels good, and let them drop.", "Roll your neck gently from side to side.", "Small movements. No performance to it. Just letting your body know the day is starting."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "How does your body feel after moving gently?", "placeholder": "Notice without judging."}]}, "Bright Audio": {"title": "Bright Audio", "lines": ["Imagine something lighter playing, a little more awake than last night's music.", "Nothing demanding. Just enough to help the morning feel like it's arrived."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What sounds or music feel uplifting to you?", "placeholder": "A song, a memory, or simply the sound of morning."}]}, "Act Of Care": {"title": "Act Of Care", "lines": ["Before anything else on the list — one small thing, just for you.", "Open the curtains. Drink a full glass of water. Step outside for thirty seconds.", "Whichever it is, let it be the first thing you do today — before the to-do list starts."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What small act of care will you choose?", "placeholder": "I will…"}]}, "Overwhelming Schedule": {"title": "Overwhelming Schedule", "lines": ["The day hasn't even started and it already feels like too much.", "The Sun is only just clearing the horizon. It doesn't try to light the whole sky at once.", "\"One piece at a time,\" it seems to say. \"That's how mornings work too.\"", "Would you like to..."], "choices": [{"label": "Sort what matters today.", "next": "What Matters Today"}, {"label": "Set aside what can wait.", "next": "What Can Wait"}, {"label": "Do both, one at a time.", "next": "Sort Together"}], "fields": [{"id": "reflection", "label": "What is taking up the most space in your mind?", "placeholder": "You can put it into words here."}]}, "What Matters Today": {"title": "What Matters Today", "lines": ["Out of everything on your mind, name the one or two things that actually need you today.", "Just those. Everything else can wait its turn."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "Name one or two things that truly need your attention today.", "placeholder": "Today, what matters is…"}]}, "What Can Wait": {"title": "What Can Wait", "lines": ["Now name one thing you've been carrying that doesn't actually need to happen today.", "Set it down. It'll still be there tomorrow, lighter for having waited."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What can you give yourself permission to leave for another day?", "placeholder": "This can wait…"}]}, "Sort Together": {"title": "Sort Together", "lines": ["Two columns, side by side. Today. Not today.", "Move each thing on your mind into one or the other. No in-between pile.", "You'll be surprised how much of it belongs in the second column."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "today", "label": "Today", "placeholder": "What needs my attention today…"}, {"id": "not_today", "label": "Not today", "placeholder": "What can wait…"}]}, "Need Courage": {"title": "Need Courage", "lines": ["Something's ahead of you today that needs a bit of nerve.", "The Fox sits up beside you, alert but unbothered.", "\"You don't need to feel brave to begin,\" she says. \"You just need to start. The brave part comes after.\"", "Would you like to..."], "choices": [{"label": "Hear a short encouraging story.", "next": "Encouraging Story"}, {"label": "Set a personal intention.", "next": "Personal Intention Courage"}, {"label": "Both.", "next": "Story And Intention"}], "fields": [{"id": "reflection", "label": "What is ahead of you today?", "placeholder": "You can name the moment without having to solve it."}]}, "Encouraging Story": {"title": "Encouraging Story", "lines": ["The First Step", "A young fox stood at the edge of a wide field she'd never crossed before.", "She could see the other side, just barely — far off, uncertain.", "She didn't know what was in the tall grass between here and there. No one does, the first time.", "So she stopped waiting to feel ready, and took one step. Then another.", "It turned out the field wasn't crossed in one brave leap. It was crossed one ordinary step after another, by a fox who simply kept going."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What will your own first step look like?", "placeholder": "I can begin by…"}]}, "Personal Intention Courage": {"title": "Personal Intention Courage", "lines": ["Say it once, quietly, even just to yourself: what do you want to remember today, when the nerves show up?", "Hold onto that one line. You can come back to it later, whenever you need it."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What do you want to remember when the nerves show up?", "placeholder": "I want to remember…"}]}, "Story And Intention": {"title": "Story And Intention", "lines": ["The young fox at the edge of the field didn't wait to feel ready. She just took the first step, then the next.", "Before you go, say one quiet line to yourself — something to come back to today, when the nerves show up."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What quiet line will you carry into today?", "placeholder": "When I feel nervous, I can remember…"}]}, "Gentle Beginning": {"title": "Gentle Beginning", "lines": ["No heaviness this morning. Just a quiet start.", "Somewhere nearby, the Forest is waking up too — birdsong, early light through the leaves.", "Would you like to..."], "choices": [{"label": "Listen to the morning soundscape.", "next": "Morning Soundscape"}, {"label": "Reflect on one thing I'm grateful for.", "next": "Gratitude Prompt"}, {"label": "Picture how I want today to feel.", "next": "Visualisation"}], "fields": [{"id": "reflection", "label": "What would make today feel a little gentler?", "placeholder": "Today, gentleness might look like…"}]}, "Morning Soundscape": {"title": "Morning Soundscape", "lines": ["Imagine the sounds of an early morning settling in around you. Nothing to do but listen for a moment."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What do you notice in the sounds around you?", "placeholder": "A moment of stillness, a sound, a feeling…"}]}, "Gratitude Prompt": {"title": "Gratitude Prompt", "lines": ["One small thing, nothing grand — what's one thing you're glad for this morning?", "Let it sit with you for a moment before the day picks up."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "What is one small thing you are grateful for this morning?", "placeholder": "This morning, I am grateful for…"}]}, "Visualisation": {"title": "Visualisation", "lines": ["Close your eyes for a moment, if you can.", "Picture the day ahead, not as a list, but as a feeling. How do you want it to feel by this evening — steady, light, connected, calm?", "Hold that feeling for a few seconds. Let it be the shape the day moves toward."], "choices": [{"label": "Continue", "next": "Ending Ritual"}], "fields": [{"id": "reflection", "label": "How would you like the day to feel by this evening?", "placeholder": "I hope today feels…"}]}, "Ending Ritual": {"title": "Ending Ritual", "lines": ["Today, I will move gently toward...", "Choose one, or write your own."], "choices": [{"label": "Calm", "next": "Intention Chosen"}, {"label": "Courage", "next": "Intention Chosen"}, {"label": "Focus", "next": "Intention Chosen"}, {"label": "Connection", "next": "Intention Chosen"}, {"label": "Rest", "next": "Intention Chosen"}, {"label": "Write my own", "next": "Intention Chosen"}], "fields": [{"id": "reflection", "label": "Or write your own intention.", "placeholder": "Today, I will move gently toward…"}]}, "Intention Chosen": {"title": "Intention Chosen", "lines": ["Carry that with you.", "☀️ Have a gentle day. First Light will be here again tomorrow."], "choices": [], "fields": [{"id": "reflection", "label": "Is there anything else you would like to carry with you?", "placeholder": "One last thought, if you would like…"}]}}</script>
+<script>
+(()=>{
+'use strict';
+const passages=JSON.parse(document.getElementById('journey-data').textContent);
+const KEY='amio:first-light:v2';
+const empty=()=>({current:'Start',history:[],answers:{},intention:''});
+let state=empty();
+try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved && passages[saved.current] && saved.answers && typeof saved.answers==='object'){state={...empty(),...saved};}}catch(e){}
+const main=document.getElementById('main');
+const progress=document.getElementById('progress');
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const node=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt!==undefined)el.textContent=txt;return el;};
+let breathInterval=null, breathSeconds=120, breathRunning=false;
+function stopBreath(){if(breathInterval!==null){clearInterval(breathInterval);breathInterval=null;}breathRunning=false;breathSeconds=120;}
+function stage(k){if(k==='Start')return 15;if(k==='Ending Ritual')return 85;if(k==='Intention Chosen')return 100;return passages[k].choices.length>1?40:68;}
+function navigate(next){stopBreath();state.history.push(state.current);state.current=next;save();render();window.scrollTo({top:0,behavior:'instant'});}
+function goBack(){if(!state.history.length)return;stopBreath();state.current=state.history.pop();save();render();window.scrollTo(0,0);}
+function clearAll(){if(!confirm('Clear your written responses and begin First Light again?'))return;stopBreath();state=empty();save();render();window.scrollTo(0,0);}
+function textAreaFor(key,field){
+const section=node('div','input-section');const label=node('label','input-label',field.label);const id='answer-'+key.replace(/[^a-z0-9]/gi,'-')+'-'+field.id;label.htmlFor=id;
+const optional=node('span','optional','optional');label.append(optional);section.append(label);
+const textarea=node('textarea');textarea.id=id;textarea.rows=3;textarea.maxLength=4000;textarea.placeholder=field.placeholder;textarea.value=(state.answers[key]&&state.answers[key][field.id])||'';
+textarea.addEventListener('input',()=>{state.answers[key]??={};state.answers[key][field.id]=textarea.value;save();});
+section.append(textarea);const hint=node('div','field-hint','Your words are for you. Leave this blank if you prefer.');section.append(hint);return section;}
+function makeBreathing(){
+const holder=node('div','breath-card');const title=node('div','breath-caption','An optional two-minute breathing pause');const ball=node('div','breath-circle');ball.setAttribute('aria-hidden','true');const time=node('div','breath-timer','02:00');const phase=node('div','breath-caption','Breathe naturally, at your own pace.');phase.setAttribute('aria-live','off');const btn=node('button','breath-action','Start the pause');btn.type='button';
+const update=()=>{const m=String(Math.floor(breathSeconds/60)).padStart(2,'0'),s=String(breathSeconds%60).padStart(2,'0');time.textContent=m+':'+s;const elapsed=120-breathSeconds;const cycle=elapsed%14;phase.textContent=cycle<4?'Breathe in gently':cycle<8?'Hold only if comfortable':'Breathe out slowly';ball.style.transform=`scale(${cycle<4?1.04:cycle<8?1.08:.82})`;};
+btn.addEventListener('click',()=>{if(breathRunning){stopBreath();time.textContent='02:00';phase.textContent='Breathe naturally, at your own pace.';ball.style.transform='scale(.8)';btn.textContent='Start the pause';return;}breathRunning=true;btn.textContent='Reset pause';update();breathInterval=setInterval(()=>{if(breathSeconds>0){breathSeconds--;update();}else{stopBreath();phase.textContent='The two minutes are yours. Continue when ready.';btn.textContent='Start again';}},1000);});
+holder.append(title,ball,time,phase,btn);return holder;}
+function addChoice(target,choice,index){const isContinue=choice.label.toLowerCase()==='continue';const btn=node('button','choice'+(isContinue?' primary':''));btn.type='button';btn.append(node('span',null,choice.label),node('span','arrow','→'));btn.addEventListener('click',()=>{
+if(state.current==='Ending Ritual'){
+ if(choice.label==='Write my own'){
+  const own=(state.answers['Ending Ritual']&&state.answers['Ending Ritual'].reflection||'').trim();
+  if(!own){const box=document.getElementById('answer-Ending-Ritual-reflection');box.focus();box.setAttribute('aria-invalid','true');return;}
+  state.intention=own;
+ }else{state.intention=choice.label;}
+ save();}
+navigate(choice.next);
+});target.append(btn);}
+function reflectionText(){const out=[];for(const [scene,details] of Object.entries(state.answers)){
+ for(const [fieldid,val] of Object.entries(details||{})){if(val.trim()){const label=passages[scene]?.fields.find(f=>f.id===fieldid)?.label||fieldid;out.push(scene+' — '+label+'\n'+val.trim());}}
+}return 'AMIO First Light — My reflections\n\n'+(out.length?out.join('\n\n'):'No written responses today.')+'\n\nMy intention: '+(state.intention||'A gentle beginning');}
+async function copyReflections(message){const body=reflectionText();try{await navigator.clipboard.writeText(body);message.textContent='Your reflections have been copied.';}catch(e){
+const t=node('textarea');t.style.position='absolute';t.style.left='-9999px';t.value=body;document.body.append(t);t.select();let success=false;try{success=document.execCommand('copy');}catch(err){}t.remove();message.textContent=success?'Your reflections have been copied.':'Your browser blocked copying. You can select your text and copy it manually.';}}
+function render(){
+stopBreath();const k=state.current;const scene=passages[k];main.replaceChildren();progress.style.width=stage(k)+'%';
+main.append(node('p','eyebrow',k==='Start'?'A GENTLER BEGINNING':k==='Intention Chosen'?'A MOMENT TO CARRY WITH YOU':'YOUR FIRST LIGHT JOURNEY'));
+main.append(node('h1',null,k==='Start'?'First Light':k==='Intention Chosen'?'Carry that with you.':k));
+if(k==='Intention Chosen'){
+const panel=node('div','ending-card');panel.append(node('small',null,'Today, I will move gently toward…'),node('strong',null,state.intention||'a gentle beginning'));main.append(panel);
 }
-
-tw-link {
-	color: #faf8f3;
-	text-decoration: underline;
-	font-weight: bold;
+const story=node('div','story');for(const line of scene.lines)story.append(node('p',null,line));main.append(story);
+if(k==='Morning Breathing')main.append(makeBreathing());
+for(const field of scene.fields)main.append(textAreaFor(k,field));
+if(scene.choices.length){const choices=node('div','choice-group');scene.choices.forEach((c,i)=>addChoice(choices,c,i));main.append(choices);}
+if(k==='Intention Chosen'){
+const actions=node('div','finish-actions');const copy=node('button','main','Copy my reflections');copy.type='button';const again=node('button',null,'Begin again');again.type='button';const msg=node('div');msg.id='message';msg.setAttribute('role','status');
+copy.addEventListener('click',()=>copyReflections(msg));again.addEventListener('click',clearAll);actions.append(copy,again);main.append(actions,msg);
 }
-
-tw-link:hover {
-	opacity: 0.8;
+const nav=node('div','nav');const back=node('button',null,'← Back');back.type='button';back.hidden=!state.history.length;back.addEventListener('click',goBack);nav.append(back);const spacer=node('span');nav.append(spacer);main.append(nav);
 }
-
-.dev-note {
-	background-color: rgba(250, 248, 243, 0.1);
-	border-left: 4px solid #faf8f3;
-	padding: 10px;
-	margin: 20px 0;
-	font-size: 0.9em;
-	font-style: italic;
-	color: #faf8f3;
-}</style>
-<script role="script" id="twine-user-script" type="text/twine-javascript"></script>
-<tw-passagedata pid="1" name="Start" tags="" x="100" y="100">☀️ Good morning.
-
-How are you meeting the morning?
-
-[[I woke up feeling anxious.-&gt;Anxious Morning]]
-[[I feel tired and unmotivated.-&gt;Low Energy Morning]]
-[[My day already feels overwhelming.-&gt;Overwhelming Schedule]]
-[[I need confidence for something ahead.-&gt;Need Courage]]
-[[I feel okay—I want to begin gently.-&gt;Gentle Beginning]]</tw-passagedata>
-<tw-passagedata pid="2" name="Anxious Morning" tags="" x="300" y="100">Waking up already bracing for the day is exhausting before it&#x27;s even started.
-
-The Owl is here, same as always. No rush in her at all.
-
-&quot;We don&#x27;t have to solve today right now,&quot; she says. &quot;Just this next minute.&quot;
-
-Would you like to...
-
-[[Ground yourself with me.-&gt;Grounding Exercise]]
-[[Breathe slowly for two minutes.-&gt;Morning Breathing]]
-[[Choose one small step forward.-&gt;First Step]]</tw-passagedata>
-<tw-passagedata pid="3" name="Grounding Exercise" tags="" x="500" y="100">Let&#x27;s come back into the room for a moment.
-
-Notice three things you can see around you right now.
-
-Notice two things you can hear.
-
-Notice one thing you can feel — the weight of the blanket, the cool air, your feet on the floor.
-
-You&#x27;re here. It&#x27;s morning. That&#x27;s all that&#x27;s true right now.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="4" name="Morning Breathing" tags="" x="700" y="100">[breathing]
-
-Let&#x27;s stay here a little longer, no need to rush into the day yet.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="5" name="First Step" tags="" x="900" y="100">You don&#x27;t need the whole day figured out.
-
-Just the very first, smallest thing.
-
-What&#x27;s one small thing you could do in the next ten minutes? Just that. Nothing after it yet.
-
-[input:My first step is...]
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="6" name="Low Energy Morning" tags="" x="100" y="300">Some mornings the body just hasn&#x27;t caught up to being awake yet. That&#x27;s alright.
-
-The Bear stretches slowly beside you, taking his time about it.
-
-&quot;No need to leap into anything,&quot; he says. &quot;Let&#x27;s just start moving, gently.&quot;
-
-Would you like to...
-
-[[Move gently with me.-&gt;Body Wake Up]]
-[[Listen to something brighter.-&gt;Bright Audio]]
-[[Do one small act of care.-&gt;Act Of Care]]</tw-passagedata>
-<tw-passagedata pid="7" name="Body Wake Up" tags="" x="300" y="300">Roll your shoulders back, slowly, a few times.
-
-Stretch your arms up, as far as feels good, and let them drop.
-
-Roll your neck gently from side to side.
-
-Small movements. No performance to it. Just letting your body know the day is starting.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="8" name="Bright Audio" tags="" x="500" y="300">[audio:Energising Dawn]
-
-Something lighter starts playing, a little more awake than last night&#x27;s music.
-
-Nothing demanding. Just enough to help the morning feel like it&#x27;s arrived.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="9" name="Act Of Care" tags="" x="700" y="300">Before anything else on the list — one small thing, just for you.
-
-Open the curtains. Drink a full glass of water. Step outside for thirty seconds.
-
-&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: this passage could optionally include a short text input for the user to log which act of care they chose, in the production build.&lt;/div&gt;
-
-Whichever it is, let it be the first thing you do today — before the to-do list starts.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="10" name="Overwhelming Schedule" tags="" x="900" y="300">The day hasn&#x27;t even started and it already feels like too much.
-
-The Sun is only just clearing the horizon. It doesn&#x27;t try to light the whole sky at once.
-
-&quot;One piece at a time,&quot; it seems to say. &quot;That&#x27;s how mornings work too.&quot;
-
-Would you like to...
-
-[[Sort what matters today.-&gt;What Matters Today]]
-[[Set aside what can wait.-&gt;What Can Wait]]
-[[Do both, one at a time.-&gt;Sort Together]]</tw-passagedata>
-<tw-passagedata pid="11" name="What Matters Today" tags="" x="100" y="500">Out of everything on your mind, name the one or two things that actually need you today.
-
-Just those. Everything else can wait its turn.
-
-[input:Priority one...]
-[input:Priority two...]
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="12" name="What Can Wait" tags="" x="300" y="500">Now name one thing you&#x27;ve been carrying that doesn&#x27;t actually need to happen today.
-
-Set it down. It&#x27;ll still be there tomorrow, lighter for having waited.
-
-[input:This can wait...]
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="13" name="Sort Together" tags="" x="500" y="500">Two columns, side by side. Today. Not today.
-
-Move each thing on your mind into one or the other. No in-between pile.
-
-You&#x27;ll be surprised how much of it belongs in the second column.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="14" name="Need Courage" tags="" x="700" y="500">Something&#x27;s ahead of you today that needs a bit of nerve.
-
-The Fox sits up beside you, alert but unbothered.
-
-&quot;You don&#x27;t need to feel brave to begin,&quot; she says. &quot;You just need to start. The brave part comes after.&quot;
-
-Would you like to...
-
-[[Hear a short encouraging story.-&gt;Encouraging Story]]
-[[Set a personal intention.-&gt;Personal Intention Courage]]
-[[Both.-&gt;Story And Intention]]</tw-passagedata>
-<tw-passagedata pid="15" name="Encouraging Story" tags="" x="900" y="500">**The First Step**
-
-A young fox stood at the edge of a wide field she&#x27;d never crossed before.
-
-She could see the other side, just barely — far off, uncertain.
-
-She didn&#x27;t know what was in the tall grass between here and there. No one does, the first time.
-
-So she stopped waiting to feel ready, and took one step. Then another.
-
-It turned out the field wasn&#x27;t crossed in one brave leap. It was crossed one ordinary step after another, by a fox who simply kept going.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="16" name="Personal Intention Courage" tags="" x="100" y="700">&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: this passage should include a short text input in the production build.&lt;/div&gt;
-
-Say it once, quietly, even just to yourself: what do you want to remember today, when the nerves show up?
-
-Hold onto that one line. You can come back to it later, whenever you need it.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="17" name="Story And Intention" tags="" x="300" y="700">The young fox at the edge of the field didn&#x27;t wait to feel ready. She just took the first step, then the next.
-
-Before you go, say one quiet line to yourself — something to come back to today, when the nerves show up.
-
-&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: this passage should include a short text input in the production build.&lt;/div&gt;
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="18" name="Gentle Beginning" tags="" x="500" y="700">No heaviness this morning. Just a quiet start.
-
-Somewhere nearby, the Forest is waking up too — birdsong, early light through the leaves.
-
-Would you like to...
-
-[[Listen to the morning soundscape.-&gt;Morning Soundscape]]
-[[Reflect on one thing I&#x27;m grateful for.-&gt;Gratitude Prompt]]
-[[Picture how I want today to feel.-&gt;Visualisation]]</tw-passagedata>
-<tw-passagedata pid="19" name="Morning Soundscape" tags="" x="700" y="700">&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: this passage should trigger an ambient morning audio track — birdsong, quiet wind — in the production build.&lt;/div&gt;
-
-The sounds of an early morning settle in around you. Nothing to do but listen for a moment.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="20" name="Gratitude Prompt" tags="" x="900" y="700">&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: this passage should include a short text input in the production build.&lt;/div&gt;
-
-One small thing, nothing grand — what&#x27;s one thing you&#x27;re glad for this morning?
-
-Let it sit with you for a moment before the day picks up.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="21" name="Visualisation" tags="" x="100" y="900">Close your eyes for a moment, if you can.
-
-Picture the day ahead, not as a list, but as a feeling. How do you want it to feel by this evening — steady, light, connected, calm?
-
-Hold that feeling for a few seconds. Let it be the shape the day moves toward.
-
-[[Continue-&gt;Ending Ritual]]</tw-passagedata>
-<tw-passagedata pid="22" name="Ending Ritual" tags="" x="300" y="900">Today, I will move gently toward...
-
-Choose one, or write your own.
-
-[[Calm-&gt;Intention Chosen]]
-[[Courage-&gt;Intention Chosen]]
-[[Focus-&gt;Intention Chosen]]
-[[Connection-&gt;Intention Chosen]]
-[[Rest-&gt;Intention Chosen]]
-[[Write my own-&gt;Intention Chosen]]</tw-passagedata>
-<tw-passagedata pid="23" name="Intention Chosen" tags="" x="500" y="900">&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: in the production build, the chosen or written intention should be saved and could optionally resurface that evening in AMIO Afterglow — e.g. &quot;This morning, you moved toward calm. How did that go?&quot; — linking the two rituals into one daily loop.&lt;/div&gt;
-
-Carry that with you.
-
-☀️ Have a gentle day. First Light will be here again tomorrow.</tw-passagedata>
-</tw-storydata>
+document.getElementById('clearTop').addEventListener('click',clearAll);
+render();
+})();
+</script>
 </body>
 </html>
