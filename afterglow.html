@@ -1,440 +1,75 @@
 <!DOCTYPE html>
-<html>
-<head>
-<title>AMIO Afterglow</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AMIO Afterglow">
-<style>tw-story {
-	background-color: #2d2f22;
-	color: #faf8f3;
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-	font-size: 1.2em;
-	line-height: 1.6;
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b2a"><meta name="description" content="AMIO Afterglow — A gentler ending to the day."><title>Afterglow · AMIO Journeys</title><style>
+:root{--bg:#f6f4ee;--paper:#fffdfa;--ink:#314236;--muted:#647269;--border:#dce4d9;--soft:#f2f5ef;--brand:#2e4c3c;--cta:#2e4c3c;--cta-text:#fff;--focus:#afc5a5;--field:#fff;--accent:#ccab75;--shadow:0 20px 56px rgba(36,55,41,.08)}
+body[data-theme="evening"]{--bg:#0c1420;--paper:#192633;--ink:#f3eadd;--muted:#b5bec3;--border:#364652;--soft:#243442;--brand:#f2e6d2;--cta:#dfc396;--cta-text:#192332;--focus:#e0b984;--field:#111e2a;--accent:#ddb787;--shadow:0 28px 70px rgba(0,0,0,.3)}
+body[data-theme="daylight"]{--bg:#f8f5ed;--paper:#fffdf8;--ink:#3e4739;--muted:#7b806e;--border:#e6e2d4;--soft:#f6f1e5;--brand:#45604b;--cta:#45604b;--cta-text:#fff;--focus:#c8ae81;--field:#fffefa;--accent:#d2a871;--shadow:0 20px 56px rgba(91,72,43,.1)}
+body[data-theme="travel"]{--bg:#eff1f0;--paper:#fffefb;--ink:#344452;--muted:#71818a;--border:#d5e0e3;--soft:#edf2f4;--brand:#344f5a;--cta:#344f5a;--cta-text:#fff;--focus:#8aa7b5;--field:#fff;--accent:#c0a17c;--shadow:0 20px 56px rgba(36,58,66,.09)}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);min-height:100svh;transition:background .2s}
+body[data-theme="evening"]{background:radial-gradient(ellipse at 50% 0%,#243149 0%,#101b2a 49%,#0b131f 100%)}body[data-theme="daylight"]{background:radial-gradient(ellipse at 50% 0%,#fffdf5 0%,#f7f3e8 52%,#f0f1e8 100%)}body[data-theme="travel"]{background:radial-gradient(ellipse at 50% 0%,#f8f2e9 0%,#edf1f1 48%,#e5ecef 100%)}
+button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button[hidden]{display:none}.shell{max-width:760px;margin:auto;padding:23px 22px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{color:var(--brand);font-size:20px;font-weight:650;letter-spacing:.26em;line-height:1}.brand small{display:block;letter-spacing:.2em;font-size:9px;font-weight:500;margin-top:11px}.toplink{font-size:12px;border:1px solid var(--border);background:var(--soft);color:var(--ink);padding:9px 12px;border-radius:25px}.progress-track{height:3px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:27px}.progress{height:100%;width:14%;background:var(--accent);transition:width .35s ease}
+.hero{position:relative;height:185px;border-radius:16px 16px 0 0;overflow:hidden;isolation:isolate}.hero-label{position:absolute;z-index:5;left:25px;bottom:16px;color:var(--hero-label);font-size:10px;letter-spacing:.2em;font-weight:750}
+.hero.evening{--hero-label:#fff0d5;background:linear-gradient(180deg,#142137 0%,#253552 51%,#5c6475 100%)}.evening .orb{position:absolute;width:78px;height:78px;border-radius:50%;background:#fff0cb;top:38px;right:19%;box-shadow:0 0 30px rgba(255,243,200,.3),0 0 95px rgba(236,217,185,.21)}.evening .ridge.one{position:absolute;bottom:-30px;left:-8%;width:120%;height:94px;background:#283c50;border-radius:45% 55% 0 0/70% 80% 0 0;transform:rotate(-2deg)}.evening .ridge.two{position:absolute;bottom:-47px;left:-8%;width:120%;height:80px;background:#16283c;border-radius:50% 50% 0 0 / 90% 90% 0 0;transform:rotate(4deg)}.evening .stars{position:absolute;inset:0;background-image:radial-gradient(circle,#ffedcc 1px,transparent 1.6px),radial-gradient(circle,#fff1df .7px,transparent 1.3px);background-size:67px 53px,89px 72px;background-position:12px 11px,41px 27px;opacity:.56}
+.hero.daylight{--hero-label:#567052;background:linear-gradient(180deg,#deedf0 0%,#f2ebd4 60%,#e2e9d6 100%)}.daylight .orb{position:absolute;width:116px;height:116px;border-radius:50%;background:#f9eac1;top:19px;left:49%;box-shadow:0 0 75px 30px rgba(255,239,184,.55)}.daylight .ridge.one{position:absolute;bottom:-35px;left:-7%;width:118%;height:100px;background:#d4e0cf;border-radius:48% 52% 0 0 / 85% 80% 0 0;transform:rotate(5deg)}.daylight .ridge.two{position:absolute;bottom:-53px;left:-7%;width:118%;height:89px;background:#b7caba;border-radius:53% 47% 0 0 / 88% 90% 0 0;transform:rotate(-5deg)}
+.hero.travel{--hero-label:#f8f2e9;background:linear-gradient(180deg,#748f9f 0%,#b4bdc0 54%,#e9d7bc 100%)}.travel .orb{position:absolute;width:100px;height:100px;border-radius:50%;background:#f1dfbe;top:25px;right:20%;box-shadow:0 0 80px 18px rgba(251,221,187,.47)}.travel .ridge.one{position:absolute;bottom:-48px;left:-10%;width:120%;height:120px;background:#8ba5a4;border-radius:55% 45% 0 0 / 75% 95% 0 0;transform:rotate(-7deg)}.travel .ridge.two{position:absolute;bottom:-49px;left:-10%;width:120%;height:89px;background:#4d747a;border-radius:50% 50% 0 0/80% 90% 0 0;transform:rotate(6deg)}.travel .path{position:absolute;bottom:-10px;left:48%;width:70px;height:75px;background:#d4b892;clip-path:polygon(35% 100%,0% 0%,19% 0%,80% 100%);transform:rotate(7deg);z-index:3;opacity:.6}
+.sheet{background:var(--paper);border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;box-shadow:var(--shadow);padding:34px clamp(23px,6vw,56px) 31px}.eyebrow{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.17em;color:var(--muted);margin:0 0 10px}h1{font:normal clamp(30px,5vw,42px)/1.18 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:0 0 22px;color:var(--ink)}.story{margin-bottom:22px}.story p{margin:0 0 15px;line-height:1.83}.story p:last-child{margin-bottom:0}.story p:first-child{font-size:17px}
+.input-section{margin:20px 0 17px;padding:19px;border:1px solid var(--border);background:var(--soft);border-radius:13px}.input-label{display:block;color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;margin-bottom:11px}.optional{font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}.input-section textarea{width:100%;min-height:92px;resize:vertical;border:1px solid var(--border);padding:13px 14px;border-radius:9px;background:var(--field);color:var(--ink);line-height:1.65;font-size:14px}.input-section textarea::placeholder{color:var(--muted);opacity:.83}.field-hint{color:var(--muted);font-size:11px;margin-top:9px}
+.choice-group{display:flex;flex-direction:column;gap:11px;margin-top:20px}.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--border);border-radius:9px;background:var(--soft);padding:13px 17px;color:var(--ink);transition:background .15s,border-color .15s,transform .15s}.choice:hover{border-color:var(--accent);transform:translateY(-1px)}.choice.primary{background:var(--cta);border-color:var(--cta);color:var(--cta-text)}.arrow{font-size:20px;font-weight:300;line-height:1}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}.nav button,.minor-btn{font-size:12px;color:var(--muted);background:none;border:none;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;padding:4px}.page-foot{margin-top:22px;text-align:center;font-size:11px;line-height:1.7;color:var(--muted)}.ending-card{background:var(--soft);border-radius:12px;padding:18px 20px;margin:0 0 24px;border:1px solid var(--border)}.ending-card small{display:block;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-size:10px;font-weight:700}.ending-card strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;color:var(--ink);margin-top:5px}.finish-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.finish-actions button{border-radius:9px;padding:11px 14px;background:var(--soft);color:var(--ink);border:1px solid var(--border);font-size:13px}.finish-actions .main{background:var(--cta);border-color:var(--cta);color:var(--cta-text)}#message{min-height:20px;font-size:12px;color:var(--muted);margin-top:9px}
+.breath-card{border:1px solid var(--border);border-radius:12px;padding:18px 16px;background:var(--soft);margin:12px 0 19px;text-align:center}.breath-circle{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 42% 34%,var(--accent),var(--cta));margin:14px auto 12px;transform:scale(.8);transition:transform 2s ease-in-out;box-shadow:0 0 0 9px rgba(166,182,167,.08)}.breath-timer{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.08em;color:var(--ink)}.breath-caption{font-size:12px;color:var(--muted)}.breath-action{border:1px solid var(--border);border-radius:20px;padding:7px 17px;background:var(--field);color:var(--ink);font-size:13px;margin-top:12px}.audio-block{border:1px solid var(--border);background:var(--soft);border-radius:12px;padding:16px;margin:18px 0}.audio-block label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}.audio-block p{font-size:12px;color:var(--muted);margin:0 0 12px}.audio-block input{font-size:12px;max-width:100%;color:var(--ink)}.audio-block audio{width:100%;margin-top:12px}.info-inline{font-size:12px;color:var(--muted);padding:12px 14px;background:var(--soft);border-radius:9px;border:1px solid var(--border);margin:15px 0}.release-btn{background:var(--soft);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:10px 14px}.smallrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}
+@media(max-width:500px){.shell{padding:18px 12px 30px}.top{margin:0 5px 17px}.hero{height:150px}.sheet{padding:27px 22px}.story p{font-size:15px}.input-section{padding:16px 13px}.choice{padding:13px 14px}.nav{margin-top:20px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style></head>
+<body data-theme="evening"><div class="shell"><header class="top"><div class="brand" aria-label="AMIO">AMIO<small>WHERE COMFORT TAKES FORM</small></div><button class="toplink" id="clearTop" type="button">Clear my responses</button></header><div class="progress-track" aria-hidden="true"><div class="progress" id="progress"></div></div><div class="hero evening" aria-hidden="true"><div class="stars"></div><div class="orb"></div><div class="ridge one"></div><div class="ridge two"></div><div class="hero-label">AMIO JOURNEYS · AFTERGLOW</div></div><main class="sheet" id="main" aria-live="polite" aria-atomic="true"></main><div class="page-foot">A moment for you, wherever you are. There are no right or wrong answers.<br>Your writing stays in this browser tab. Nothing is sent to AMIO.<br>You can copy your reflections before leaving.</div></div><script id="journey-data" type="application/json">{"Start": {"title": "Start", "lines": ["🌙 Welcome back.", "How are you arriving tonight?"], "choices": [{"label": "My mind won't stop racing.", "next": "Racing Mind"}, {"label": "I feel lonely.", "next": "Feeling Lonely"}, {"label": "I had a stressful day.", "next": "Stressful Day"}, {"label": "I can't sleep.", "next": "Cant Sleep"}, {"label": "I'm okay—I just want to unwind.", "next": "Just Unwind"}], "fields": [{"id": "checkin", "label": "Is there anything you would like to set down tonight?", "placeholder": "Tonight, I am carrying…"}]}, "Racing Mind": {"title": "Racing Mind", "lines": ["I understand.", "Let's slow things down together.", "Choose one."], "choices": [{"label": "I keep replaying conversations.", "next": "Replaying Conversations"}, {"label": "I'm worried about tomorrow.", "next": "Worried About Tomorrow"}, {"label": "Work feels overwhelming.", "next": "Work Overwhelming"}, {"label": "Something personal happened.", "next": "Something Personal"}], "fields": [{"id": "thoughts", "label": "What thought has been the loudest tonight?", "placeholder": "One thing on my mind is…"}]}, "Worried About Tomorrow": {"title": "Worried About Tomorrow", "lines": ["Sometimes our minds try to solve tomorrow before today has even finished.", "The Owl settles nearby, unhurried.", "\"Tomorrow will still be there,\" she says. \"Right now, there's just this.\"", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "tomorrow", "label": "What can wait until tomorrow actually arrives?", "placeholder": "For tonight, I can leave…"}]}, "Replaying Conversations": {"title": "Replaying Conversations", "lines": ["The words are still turning over in your mind, again and again.", "The Owl tilts her head.", "\"You can't rewrite what already happened. But you can put it down, just for tonight.\"", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "conversation", "label": "What part of that conversation is staying with you?", "placeholder": "The words I keep returning to are…"}]}, "Work Overwhelming": {"title": "Work Overwhelming", "lines": ["There's a lot sitting on your shoulders right now.", "The Bear settles in beside you, solid and unhurried.", "\"None of it needs solving tonight. It'll still be there in the morning — and so will you.\"", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "work", "label": "What can you give yourself permission to leave until morning?", "placeholder": "Tomorrow can hold…"}]}, "Something Personal": {"title": "Something Personal", "lines": ["That sounds like it's sitting heavy.", "You don't have to explain it. Not to me, not tonight.", "\"I'm just here,\" the Owl says quietly. \"That's all.\"", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "personal", "label": "Would naming this feeling help? You do not have to explain it.", "placeholder": "Right now, I feel…"}]}, "Feeling Lonely": {"title": "Feeling Lonely", "lines": ["Tonight feels quiet.", "Maybe too quiet.", "What kind of company would help tonight?"], "choices": [{"label": "A cosy cat", "next": "Cosy Cat"}, {"label": "A walk through a forest", "next": "Forest Walk"}, {"label": "Sitting by the ocean", "next": "Ocean Sitting"}, {"label": "A quiet café", "next": "Quiet Cafe"}, {"label": "Someone who understands", "next": "Someone Who Understands"}], "fields": [{"id": "company", "label": "What kind of company or connection do you wish for tonight?", "placeholder": "I wish I had…"}]}, "Someone Who Understands": {"title": "Someone Who Understands", "lines": ["You enter a little café.", "Only one person is there.", "They smile.", "\"I've had days like yours too.\"", "Would you like to..."], "choices": [{"label": "Listen", "next": "Cafe Listen"}, {"label": "Talk", "next": "Cafe Talk"}, {"label": "Sit quietly", "next": "Cafe Quiet"}, {"label": "Have tea together", "next": "Cafe Tea"}], "fields": [{"id": "understood", "label": "What would you like someone to understand about your day?", "placeholder": "I wish someone knew…"}]}, "Cafe Listen": {"title": "Cafe Listen", "lines": ["They talk, unhurried, about small things — a walk they took, a song they liked as a kid.", "Nothing that needs a response from you. Just company.", "Slowly, the quiet in the room starts to feel less empty, and more shared."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": [{"id": "remember", "label": "What small story or memory comes to mind?", "placeholder": "A small moment I remember…"}]}, "Cafe Talk": {"title": "Cafe Talk", "lines": ["You find yourself saying more than you expected to.", "They don't try to fix anything. They just nod, and let you finish.", "\"Thank you for telling me,\" they say. \"That took something.\""], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": [{"id": "talk", "label": "What would you say if someone were simply listening?", "placeholder": "What I want to say is…"}]}, "Cafe Quiet": {"title": "Cafe Quiet", "lines": ["Neither of you says much.", "Somehow, that's enough. Two people, one small table, no pressure to fill the silence."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Cafe Tea": {"title": "Cafe Tea", "lines": ["The tea is warm in your hands. Outside, the evening carries on without needing anything from you.", "For a few minutes, there's nowhere else you need to be."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Cosy Cat": {"title": "Cosy Cat", "lines": ["A small cat appears, curling up beside you without asking permission — the way cats do.", "It doesn't need anything from you. It's just here, warm and steady, purring low."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Forest Walk": {"title": "Forest Walk", "lines": ["The Forest opens quietly around you — soft ground, the sound of leaves, nothing urgent.", "You don't need a destination tonight. Just the walking."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Ocean Sitting": {"title": "Ocean Sitting", "lines": ["The Ocean moves the way it always has, in and out, asking nothing of you.", "You sit at its edge and let it be louder than your thoughts for a while."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Quiet Cafe": {"title": "Quiet Cafe", "lines": ["Cups clink softly somewhere behind you. No one here needs anything from you tonight.", "You find a seat by the window and let the evening pass slowly."], "choices": [{"label": "Stay a little longer", "next": "Ending Hub"}], "fields": []}, "Stressful Day": {"title": "Stressful Day", "lines": ["That sounds like a lot to carry.", "The Bear sits close, steady, taking up space beside you.", "\"You made it through the day. That's not nothing.\"", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "day", "label": "What did you make it through today?", "placeholder": "Today, I got through…"}]}, "Cant Sleep": {"title": "Cant Sleep", "lines": ["Some nights the body's tired, but the mind hasn't caught up yet.", "The Owl waits with you. She's in no rush either.", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Write one thought down and let it go.", "next": "Write Thought"}], "fields": [{"id": "awake", "label": "What has been keeping you awake?", "placeholder": "My mind keeps returning to…"}]}, "Just Unwind": {"title": "Just Unwind", "lines": ["No heaviness tonight — just some time to yourself.", "The Cat stretches out beside you, content to just exist for a while.", "Would you like to..."], "choices": [{"label": "Breathe with me for two minutes.", "next": "Breathing Exercise"}, {"label": "Read a short story.", "next": "Short Story"}, {"label": "Listen to calming music.", "next": "Calming Music"}, {"label": "Sit quietly, just because.", "next": "Ending Hub"}], "fields": [{"id": "unwind", "label": "What would a quieter evening look like for you?", "placeholder": "Tonight, I would like…"}]}, "Breathing Exercise": {"title": "Breathing Exercise", "lines": ["Breathe in slowly. Four counts.", "Hold, gently. Four counts.", "Breathe out, slower than you breathed in. Six counts.", "We'll do this together, a few more times, no need to count out loud."], "choices": [{"label": "I'm ready to continue", "next": "Ending Hub"}], "fields": [{"id": "breath", "label": "How do you feel after your breathing pause?", "placeholder": "Even one word is enough…"}]}, "Short Story": {"title": "Short Story", "lines": ["The Lantern", "There was once a small light that thought its only job was to burn as brightly as possible, all night, every night.", "One evening, it flickered — not out, just low. And it worried this meant it had failed.", "But the people walking past didn't need the brightest light. They just needed one they could see from a distance, however steady.", "The lantern kept flickering, softly, all night. And it was enough."], "choices": [{"label": "I'm ready to continue", "next": "Ending Hub"}], "fields": [{"id": "lantern", "label": "What does the lantern story remind you of?", "placeholder": "I can be enough even when…"}]}, "Calming Music": {"title": "Calming Music", "lines": ["Imagine a slow, low melody — the kind with space between the notes.", "Nothing to follow, nothing to figure out. If you wish, choose an audio file from your device to listen to here."], "choices": [{"label": "I'm ready to continue", "next": "Ending Hub"}], "fields": [{"id": "sound", "label": "What sounds or music help you feel at ease?", "placeholder": "A sound I associate with quiet…"}]}, "Write Thought": {"title": "Write Thought", "lines": ["What's the one thought that keeps circling?", "Write it down, even just in your head. You don't have to solve it. Just name it, and let it sit somewhere outside of you for tonight."], "choices": [{"label": "I've let it go", "next": "Ending Hub"}], "fields": [{"id": "release", "label": "What is the one thought you would like to put down?", "placeholder": "For tonight, I am putting down…"}]}, "Ending Hub": {"title": "Ending Hub", "lines": ["What helped you tonight?"], "choices": [{"label": "🌙 The breathing", "next": "Note Prompt"}, {"label": "📖 The story", "next": "Note Prompt"}, {"label": "💛 The reminder that I'm not alone", "next": "Note Prompt"}], "fields": [{"id": "helped", "label": "What helped, even a little, tonight?", "placeholder": "I felt a little more settled when…"}]}, "Note Prompt": {"title": "Note Prompt", "lines": ["Would you like to write one gentle sentence for someone else?", "This version keeps your note private. You can copy it if you'd like to share it yourself."], "choices": [{"label": "Write a note", "next": "Leave Note"}, {"label": "Not tonight", "next": "Receive Note"}], "fields": []}, "Leave Note": {"title": "Leave Note", "lines": ["Your words can be a small kindness, even if you keep them to yourself.", "When you're ready, you can copy your note. Nothing is posted or sent automatically."], "choices": [{"label": "Continue", "next": "Receive Note"}], "fields": [{"id": "note", "label": "Write one gentle sentence for someone who may need it.", "placeholder": "If you are reading this tonight…"}]}, "Receive Note": {"title": "Receive Note", "lines": ["A little note for tonight:", "\"You've survived every hard day so far.\""], "choices": [{"label": "Goodnight", "next": "Goodnight"}], "fields": []}, "Goodnight": {"title": "Goodnight", "lines": ["🌙 Goodnight.", "I'll be here tomorrow, whenever you're ready."], "choices": [], "fields": [{"id": "closing", "label": "Would you like to leave one last thought here?", "placeholder": "For tonight, I can rest knowing…"}]}}</script><script id="journey-config" type="application/json">{"title": "Afterglow", "subtitle": "A gentler ending to the day", "hero": "THE QUIET AFTER THE DAY", "eyebrow": "A soft place to land", "slug": "afterglow", "accent": "#d0b17d", "dark": true, "theme": "evening"}</script><script>
+(()=>{
+'use strict';
+const passages=JSON.parse(document.getElementById('journey-data').textContent);
+const cfg=JSON.parse(document.getElementById('journey-config').textContent);
+const KEY='amio:'+cfg.slug+':v2';
+const empty=()=>({current:'Start',history:[],answers:{},choice:''});let state=empty();
+try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved&&passages[saved.current]&&saved.answers&&typeof saved.answers==='object')state={...empty(),...saved};}catch(e){}
+const main=document.getElementById('main'),progress=document.getElementById('progress');
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+let interval=null, audioUrl=null;
+const BREATH={'Breathing Exercise':120,'Lower Shoulders Breathe':60,'Leaving Breathing':60,'Night Away Breathing':120};
+const TIMED={'Stop Checking Time':120,'Close Eyes':30};
+const AUDIOS={"Afterglow":['Calming Music'],"Interlude":['Just Listen','Garden Escape','Cafe Escape','Window Seat Escape','Shoreline Escape'],"Waypoint":['Lounge Listen','Night Away Soundscape','Homesick Sound']};
+function stopExtras(){if(interval!==null){clearInterval(interval);interval=null;}if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;}}
+function stage(k){if(k==='Start')return 14;if(['Goodnight','Interlude Intention Chosen','Waypoint Reached'].includes(k))return 100;if(['Ending Hub','Ending Ritual','Note Prompt','Leave Note','Receive Note'].includes(k))return 85;return passages[k].choices.length>1?42:68;}
+function navigate(next){if(!passages[next])return;stopExtras();state.history.push(state.current);state.current=next;save();render();window.scrollTo(0,0)}
+function goBack(){if(!state.history.length)return;stopExtras();state.current=state.history.pop();save();render();window.scrollTo(0,0)}
+function clearAll(){if(!confirm('Clear your written responses and begin '+cfg.title+' again?'))return;stopExtras();state=empty();save();render();window.scrollTo(0,0)}
+function textAreaFor(key,field){const section=node('section','input-section');const label=node('label','input-label',field.label);const id='answer-'+key.replace(/[^a-z0-9]/gi,'-')+'-'+field.id;label.htmlFor=id;label.append(node('span','optional','optional'));section.append(label);const t=node('textarea');t.id=id;t.rows=3;t.maxLength=4000;t.placeholder=field.placeholder;t.value=state.answers[key]?.[field.id]||'';t.addEventListener('input',()=>{state.answers[key]??={};state.answers[key][field.id]=t.value;save()});section.append(t,node('div','field-hint','Only you can see this. You may leave it blank.'));return section;}
+function breathing(seconds=120,isQuiet=false){let left=seconds,running=false;const holder=node('div','breath-card'),title=node('div','breath-caption',isQuiet?'An optional quiet pause':'An optional breathing pause'),ball=node('div','breath-circle'),time=node('div','breath-timer'),phase=node('div','breath-caption',isQuiet?'Let time pass gently.':'Breathe at a comfortable pace; skip any hold if it does not feel right.'),btn=node('button','breath-action','Start the pause');ball.setAttribute('aria-hidden','true');btn.type='button';function show(){time.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!isQuiet){let part=(seconds-left)%14;phase.textContent=part<4?'Breathe in gently':part<8?'Hold, only if comfortable':'Breathe out slowly';ball.style.transform=`scale(${part<4?1.02:part<8?1.08:.82})`;}}show();btn.addEventListener('click',()=>{if(running){if(interval!==null)clearInterval(interval);interval=null;running=false;left=seconds;time.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');phase.textContent='You can begin again whenever you like.';ball.style.transform='scale(.8)';btn.textContent='Start the pause';return;}running=true;btn.textContent='Reset pause';show();interval=setInterval(()=>{left--;if(left<=0){clearInterval(interval);interval=null;running=false;left=0;time.textContent='00:00';phase.textContent='This moment is yours. Continue when ready.';btn.textContent='Start again';left=seconds;}else show()},1000)});holder.append(title,ball,time,phase,btn);return holder;}
+function audioPicker(){const holder=node('div','audio-block'),label=node('label',null,'Listen to something familiar (optional)'),text=node('p',null,'Choose a sound or music file from your own device. It plays locally and is not uploaded.'),input=node('input');input.type='file';input.accept='audio/*';input.id='local-audio';label.htmlFor=input.id;const a=node('audio');a.controls=true;a.preload='none';a.hidden=true;input.addEventListener('change',()=>{if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;}const f=input.files&&input.files[0];if(!f){a.pause();a.removeAttribute('src');a.hidden=true;return;}audioUrl=URL.createObjectURL(f);a.src=audioUrl;a.hidden=false;});holder.append(label,text,input,a);return holder;}
+function helper(scene){if(cfg.title==='Afterglow'&&scene==='Write Thought'){
+ const box=node('div','smallrow'),b=node('button','release-btn','Release this thought'),msg=node('span','field-hint');b.type='button';b.addEventListener('click',()=>{const t=document.getElementById('answer-Write-Thought-release');if(!t)return;t.style.transition='opacity 1s ease';t.style.opacity='0';b.disabled=true;setTimeout(()=>{state.answers['Write Thought']??={};state.answers['Write Thought'].release='';save();t.value='';t.style.opacity='1';msg.textContent='Your thought has been cleared from this tab.';b.disabled=false;},1000)});box.append(b,msg);return box;
+}if(cfg.title==='Afterglow'&&scene==='Leave Note'){
+ const box=node('div','smallrow'),b=node('button','release-btn','Copy this note'),msg=node('span','field-hint');b.type='button';b.addEventListener('click',()=>copyText(state.answers['Leave Note']?.note||'',msg,'Your note was copied. Nothing was sent.'));box.append(b,msg);return box;
+}if(cfg.title==='Waypoint'&&scene==='Homesick Person'){
+ const box=node('div','smallrow'),b=node('button','release-btn','Copy my message'),msg=node('span','field-hint');b.type='button';b.addEventListener('click',()=>copyText(state.answers['Homesick Person']?.message||'',msg,'Your message was copied. It has not been sent.'));box.append(b,msg);return box;
+}return null;}
+function choiceBtn(target,key,c){const isContinue=/^(continue|i.m ready to continue|stay a little longer|return to interlude|goodnight|i.ve let it go)$/i.test(c.label);const b=node('button','choice'+(isContinue?' primary':''));b.type='button';b.append(node('span',null,c.label),node('span','arrow','→'));b.addEventListener('click',()=>{if(cfg.title==='Interlude'&&key==='Ending Ritual'){
+  if(c.label==='Write my own'){
+   const own=(state.answers[key]?.own||'').trim();if(!own){const t=document.getElementById('answer-Ending-Ritual-own');if(t){t.focus();t.setAttribute('aria-invalid','true');}return;}state.choice=own;
+  }else state.choice=c.label;
+  save();
+}if(cfg.title==='Afterglow'&&key==='Ending Hub')state.choice=c.label;
+navigate(c.next);});target.append(b);}
+function reflectionText(){const entries=[];for(const [s,details] of Object.entries(state.answers))for(const [f,answer] of Object.entries(details||{})){if(typeof answer!=='string'||!answer.trim())continue;const label=passages[s]?.fields.find(v=>v.id===f)?.label||f;entries.push(`${s} — ${label}\n${answer.trim()}`)}return `AMIO ${cfg.title} — My reflections\n\n`+(entries.length?entries.join('\n\n'):'No written responses in this journey.')+(state.choice?'\n\nMy selected intention: '+state.choice:'');}
+async function copyText(content,msg,successText){if(!content.trim()){msg.textContent='Write something first, or leave this blank and continue.';return;}try{await navigator.clipboard.writeText(content);msg.textContent=successText;}catch(e){const t=node('textarea');t.value=content;t.style.position='fixed';t.style.top='-9999px';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){}t.remove();msg.textContent=ok?successText:'Copying is blocked here; you can select and copy your text manually.';}}
+function finish(){const actions=node('div','finish-actions'),copy=node('button','main','Copy my reflections'),again=node('button',null,'Begin again'),msg=node('div');msg.id='message';msg.setAttribute('role','status');copy.type=again.type='button';copy.addEventListener('click',()=>copyText(reflectionText(),msg,'Your reflections have been copied.'));again.addEventListener('click',clearAll);actions.append(copy,again);main.append(actions,msg);}
+function render(){stopExtras();const key=state.current,scene=passages[key];main.replaceChildren();progress.style.width=stage(key)+'%';const end=['Goodnight','Interlude Intention Chosen','Waypoint Reached'].includes(key);main.append(node('p','eyebrow',key==='Start'?cfg.eyebrow:end?'A moment to carry with you':cfg.title.toUpperCase()+' · AMIO JOURNEYS'));main.append(node('h1',null,key==='Start'?cfg.title:end?(cfg.title==='Afterglow'?'Goodnight':cfg.title==='Interlude'?'Carry it lightly':'Waypoint reached'):key));
+if(cfg.title==='Interlude'&&key==='Interlude Intention Chosen'&&state.choice){const panel=node('div','ending-card');panel.append(node('small',null,'The rest of today could feel lighter with…'),node('strong',null,state.choice));main.append(panel);}
+if(cfg.title==='Afterglow'&&key==='Goodnight'&&state.choice){const panel=node('div','ending-card');panel.append(node('small',null,'What helped tonight'),node('strong',null,state.choice));main.append(panel);}
+const story=node('div','story');for(const line of scene.lines)story.append(node('p',null,line));main.append(story);
+if(BREATH[key])main.append(breathing(BREATH[key]));else if(TIMED[key])main.append(breathing(TIMED[key],true));
+if((AUDIOS[cfg.title]||[]).includes(key))main.append(audioPicker());
+if(cfg.title==='Afterglow'&&key==='Note Prompt')main.append(node('div','info-inline','Community note-sharing is not active in this preview. Nothing you write is submitted or published.'));
+for(const field of scene.fields)main.append(textAreaFor(key,field));
+const h=helper(key);if(h)main.append(h);
+if(scene.choices.length){const options=node('div','choice-group');scene.choices.forEach(c=>choiceBtn(options,key,c));main.append(options);}
+if(end)finish();const nav=node('div','nav'),back=node('button',null,'← Back');back.type='button';back.hidden=!state.history.length;back.addEventListener('click',goBack);nav.append(back,node('span'));main.append(nav);
 }
-
-tw-link {
-	color: #faf8f3;
-	text-decoration: underline;
-	font-weight: bold;
-}
-
-tw-link:hover {
-	opacity: 0.8;
-}
-
-.dev-note {
-	background-color: rgba(250, 248, 243, 0.1);
-	border-left: 4px solid #faf8f3;
-	padding: 10px;
-	margin: 20px 0;
-	font-size: 0.9em;
-	font-style: italic;
-	color: #faf8f3;
-}</style>
-<script>document.addEventListener('DOMContentLoaded', () => {
-    const storyData = document.querySelector('tw-storydata');
-    if (!storyData) return;
-
-    const startNodeId = storyData.getAttribute('startnode');
-    const passages = Array.from(storyData.querySelectorAll('tw-passagedata'));
-    const passageMap = new Map(passages.map(p => [p.getAttribute('name'), p]));
-    const pidMap = new Map(passages.map(p => [p.getAttribute('pid'), p]));
-
-    const twStory = document.createElement('tw-story');
-    document.body.appendChild(twStory);
-
-    const baseStyle = document.createElement('style');
-    baseStyle.textContent = `
-        body { margin: 0; padding: 0; background-color: inherit; color: inherit; overflow-x: hidden; }
-        tw-story { display: block; padding: 10% 5%; min-height: 100vh; box-sizing: border-box; max-width: 600px; margin: 0 auto; }
-        tw-passage { display: block; animation: fadeIn 0.6s ease; white-space: pre-wrap; }
-        tw-link { cursor: pointer; display: block; margin-top: 20px; text-decoration: underline; font-weight: bold; }
-        tw-link:hover { opacity: 0.7; }
-        
-        .interactive-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin: 20px 0; border: 1px solid rgba(255,255,255,0.2); }
-        input[type="text"], textarea { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid currentColor; color: inherit; padding: 12px; border-radius: 8px; font-size: 1em; margin-bottom: 10px; box-sizing: border-box; }
-        
-        .breathing-circle { width: 150px; height: 150px; border-radius: 50%; border: 2px solid currentColor; margin: 40px auto; display: flex; align-items: center; justify-content: center; position: relative; }
-        .breathing-circle::after { content: ''; width: 100%; height: 100%; border-radius: 50%; background: currentColor; opacity: 0.2; position: absolute; animation: breathe 14s infinite ease-in-out; }
-        .breathing-text { position: relative; z-index: 1; font-weight: bold; }
-        
-        @keyframes breathe {
-            0%, 100% { transform: scale(0.6); } /* In 4s */
-            28% { transform: scale(1); } /* Hold 4s */
-            57% { transform: scale(1); } /* Out 6s */
-            100% { transform: scale(0.6); }
-        }
-
-        .fade-out { animation: fadeOutText 2s forwards; }
-        @keyframes fadeOutText { to { opacity: 0; transform: translateY(-20px); } }
-
-        .audio-player { display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 30px; }
-        .play-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    `;
-    document.head.appendChild(baseStyle);
-
-    function showPassage(nameOrPid) {
-        let passage = passageMap.get(nameOrPid) || pidMap.get(nameOrPid);
-        if (!passage) return;
-
-        twStory.innerHTML = '';
-        const twPassage = document.createElement('tw-passage');
-        let content = passage.textContent;
-
-        // Process Interactive Components
-        content = content.replace(/\[input:(.*?)\]/g, '<div class="interactive-box"><input type="text" placeholder="$1"></div>');
-        
-        content = content.replace(/\[breathing\]/g, `
-            <div class="breathing-circle">
-                <div class="breathing-text" id="breathe-label">Breathe</div>
-            </div>
-        `);
-
-        content = content.replace(/\[audio:(.*?)\]/g, `
-            <div class="audio-player">
-                <div class="play-btn">▶</div>
-                <span>Playing $1...</span>
-            </div>
-        `);
-
-        content = content.replace(/\[fade-input:(.*?)\]/g, `
-            <div class="interactive-box" id="fade-box">
-                <textarea id="fade-text" placeholder="$1"></textarea>
-                <tw-link id="release-btn">Release this thought</tw-link>
-            </div>
-        `);
-
-        // Handle Links
-        content = content.replace(/\[\[(.*?)(?:->|\|)(.*?)\]\]/g, (match, text, target) => {
-            return `<tw-link data-target="${target.trim()}">${text.trim()}</tw-link>`;
-        });
-        content = content.replace(/\[\[(.*?)\]\]/g, (match, target) => {
-            if (target.includes('tw-link')) return match;
-            return `<tw-link data-target="${target.trim()}">${target.trim()}</tw-link>`;
-        });
-
-        twPassage.innerHTML = content;
-        twStory.appendChild(twPassage);
-
-        // Logic for Breathing
-        const label = document.getElementById('breathe-label');
-        if (label) {
-            let phase = 0;
-            const phases = [
-                { text: "Breathe In", duration: 4000 },
-                { text: "Hold", duration: 4000 },
-                { text: "Breathe Out", duration: 6000 }
-            ];
-            const updateBreathe = () => {
-                label.textContent = phases[phase].text;
-                setTimeout(() => {
-                    phase = (phase + 1) % 3;
-                    updateBreathe();
-                }, phases[phase].duration);
-            };
-            updateBreathe();
-        }
-
-        // Logic for Fade Input
-        const releaseBtn = document.getElementById('release-btn');
-        const fadeText = document.getElementById('fade-text');
-        if (releaseBtn && fadeText) {
-            releaseBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                fadeText.classList.add('fade-out');
-                setTimeout(() => {
-                    showPassage(releaseBtn.getAttribute('data-target'));
-                }, 2000);
-            });
-        }
-
-        // Add event listeners to links
-        twPassage.querySelectorAll('tw-link').forEach(link => {
-            if (link.id === 'release-btn') return;
-            link.addEventListener('click', () => {
-                showPassage(link.getAttribute('data-target'));
-                window.scrollTo(0, 0);
-            });
-        });
-    }
-
-    showPassage(startNodeId);
-});
-</script>
-</head>
-<body>
-<tw-storydata name="AMIO Afterglow" startnode="1" creator="Manus" creator-version="1.0.0" ifid="9737fc6f-350a-44f2-a2a5-fd44f937dfae" format="Harlowe" format-version="3.3.9" options="" hidden>
-<style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-story {
-	background-color: #2d2f22;
-	color: #faf8f3;
-	font-family: &#x27;Segoe UI&#x27;, Tahoma, Geneva, Verdana, sans-serif;
-	font-size: 1.2em;
-	line-height: 1.6;
-}
-
-tw-link {
-	color: #faf8f3;
-	text-decoration: underline;
-	font-weight: bold;
-}
-
-tw-link:hover {
-	opacity: 0.8;
-}
-
-.dev-note {
-	background-color: rgba(250, 248, 243, 0.1);
-	border-left: 4px solid #faf8f3;
-	padding: 10px;
-	margin: 20px 0;
-	font-size: 0.9em;
-	font-style: italic;
-	color: #faf8f3;
-}</style>
-<script role="script" id="twine-user-script" type="text/twine-javascript"></script>
-<tw-passagedata pid="1" name="Start" tags="" x="100" y="100">🌙 Welcome back.
-
-How are you arriving tonight?
-
-[[My mind won&#x27;t stop racing.-&gt;Racing Mind]]
-[[I feel lonely.-&gt;Feeling Lonely]]
-[[I had a stressful day.-&gt;Stressful Day]]
-[[I can&#x27;t sleep.-&gt;Cant Sleep]]
-[[I&#x27;m okay—I just want to unwind.-&gt;Just Unwind]]
-
----
-[[📱 How to save this to your phone-&gt;Mobile Setup]]</tw-passagedata>
-<tw-passagedata pid="2" name="Racing Mind" tags="" x="300" y="100">I understand.
-Let&#x27;s slow things down together.
-
-Choose one.
-
-[[I keep replaying conversations.-&gt;Replaying Conversations]]
-[[I&#x27;m worried about tomorrow.-&gt;Worried About Tomorrow]]
-[[Work feels overwhelming.-&gt;Work Overwhelming]]
-[[Something personal happened.-&gt;Something Personal]]</tw-passagedata>
-<tw-passagedata pid="3" name="Worried About Tomorrow" tags="" x="500" y="100">Sometimes our minds try to solve tomorrow before today has even finished.
-
-The Owl settles nearby, unhurried.
-
-&quot;Tomorrow will still be there,&quot; she says. &quot;Right now, there&#x27;s just this.&quot;
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="4" name="Replaying Conversations" tags="" x="700" y="100">The words are still turning over in your mind, again and again.
-
-The Owl tilts her head.
-
-&quot;You can&#x27;t rewrite what already happened. But you can put it down, just for tonight.&quot;
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="5" name="Work Overwhelming" tags="" x="900" y="100">There&#x27;s a lot sitting on your shoulders right now.
-
-The Bear settles in beside you, solid and unhurried.
-
-&quot;None of it needs solving tonight. It&#x27;ll still be there in the morning — and so will you.&quot;
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="6" name="Something Personal" tags="" x="100" y="300">That sounds like it&#x27;s sitting heavy.
-
-You don&#x27;t have to explain it. Not to me, not tonight.
-
-&quot;I&#x27;m just here,&quot; the Owl says quietly. &quot;That&#x27;s all.&quot;
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="7" name="Feeling Lonely" tags="" x="300" y="300">Tonight feels quiet.
-Maybe too quiet.
-
-What kind of company would help tonight?
-
-[[A cosy cat-&gt;Cosy Cat]]
-[[A walk through a forest-&gt;Forest Walk]]
-[[Sitting by the ocean-&gt;Ocean Sitting]]
-[[A quiet café-&gt;Quiet Cafe]]
-[[Someone who understands-&gt;Someone Who Understands]]</tw-passagedata>
-<tw-passagedata pid="8" name="Someone Who Understands" tags="" x="500" y="300">You enter a little café.
-Only one person is there.
-They smile.
-
-&quot;I&#x27;ve had days like yours too.&quot;
-
-Would you like to...
-
-[[Listen-&gt;Cafe Listen]]
-[[Talk-&gt;Cafe Talk]]
-[[Sit quietly-&gt;Cafe Quiet]]
-[[Have tea together-&gt;Cafe Tea]]</tw-passagedata>
-<tw-passagedata pid="9" name="Cafe Listen" tags="" x="700" y="300">They talk, unhurried, about small things — a walk they took, a song they liked as a kid.
-
-Nothing that needs a response from you. Just company.
-
-Slowly, the quiet in the room starts to feel less empty, and more shared.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="10" name="Cafe Talk" tags="" x="900" y="300">You find yourself saying more than you expected to.
-
-They don&#x27;t try to fix anything. They just nod, and let you finish.
-
-&quot;Thank you for telling me,&quot; they say. &quot;That took something.&quot;
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="11" name="Cafe Quiet" tags="" x="100" y="500">Neither of you says much.
-
-Somehow, that&#x27;s enough. Two people, one small table, no pressure to fill the silence.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="12" name="Cafe Tea" tags="" x="300" y="500">The tea is warm in your hands. Outside, the evening carries on without needing anything from you.
-
-For a few minutes, there&#x27;s nowhere else you need to be.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="13" name="Cosy Cat" tags="" x="500" y="500">A small cat appears, curling up beside you without asking permission — the way cats do.
-
-It doesn&#x27;t need anything from you. It&#x27;s just here, warm and steady, purring low.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="14" name="Forest Walk" tags="" x="700" y="500">The Forest opens quietly around you — soft ground, the sound of leaves, nothing urgent.
-
-You don&#x27;t need a destination tonight. Just the walking.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="15" name="Ocean Sitting" tags="" x="900" y="500">The Ocean moves the way it always has, in and out, asking nothing of you.
-
-You sit at its edge and let it be louder than your thoughts for a while.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="16" name="Quiet Cafe" tags="" x="100" y="700">Cups clink softly somewhere behind you. No one here needs anything from you tonight.
-
-You find a seat by the window and let the evening pass slowly.
-
-[[Stay a little longer-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="17" name="Stressful Day" tags="" x="300" y="700">That sounds like a lot to carry.
-
-The Bear sits close, steady, taking up space beside you.
-
-&quot;You made it through the day. That&#x27;s not nothing.&quot;
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="18" name="Cant Sleep" tags="" x="500" y="700">Some nights the body&#x27;s tired, but the mind hasn&#x27;t caught up yet.
-
-The Owl waits with you. She&#x27;s in no rush either.
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Write one thought down and let it go.-&gt;Write Thought]]</tw-passagedata>
-<tw-passagedata pid="19" name="Just Unwind" tags="" x="700" y="700">No heaviness tonight — just some time to yourself.
-
-The Cat stretches out beside you, content to just exist for a while.
-
-Would you like to...
-
-[[Breathe with me for two minutes.-&gt;Breathing Exercise]]
-[[Read a short story.-&gt;Short Story]]
-[[Listen to calming music.-&gt;Calming Music]]
-[[Sit quietly, just because.-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="20" name="Breathing Exercise" tags="" x="900" y="700">[breathing]
-
-We&#x27;ll do this together, a few more times, no need to count out loud.
-
-[[I&#x27;m ready to continue-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="21" name="Short Story" tags="" x="100" y="900">**The Lantern**
-
-There was once a small light that thought its only job was to burn as brightly as possible, all night, every night.
-
-One evening, it flickered — not out, just low. And it worried this meant it had failed.
-
-But the people walking past didn&#x27;t need the brightest light. They just needed one they could see from a distance, however steady.
-
-The lantern kept flickering, softly, all night. And it was enough.
-
-[[I&#x27;m ready to continue-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="22" name="Calming Music" tags="" x="300" y="900">[audio:Calming Melodies]
-
-A slow, low melody begins — the kind with space between the notes.
-
-Nothing to follow, nothing to figure out. Just something to listen to.
-
-[[I&#x27;m ready to continue-&gt;Ending Hub]]</tw-passagedata>
-<tw-passagedata pid="23" name="Write Thought" tags="" x="500" y="900">What&#x27;s the one thought that keeps circling?
-
-Write it down, even just in your head. You don&#x27;t have to solve it. Just name it, and let it sit somewhere outside of you for tonight.
-
-[fade-input:Type your thought here...-&gt;Ending Hub]</tw-passagedata>
-<tw-passagedata pid="24" name="Ending Hub" tags="" x="700" y="900">What helped you tonight?
-
-[[🌙 The breathing-&gt;Note Prompt]]
-[[📖 The story-&gt;Note Prompt]]
-[[💛 The reminder that I&#x27;m not alone-&gt;Note Prompt]]</tw-passagedata>
-<tw-passagedata pid="25" name="Note Prompt" tags="" x="900" y="900">Would you like to anonymously leave one sentence for someone else?
-
-Someone tomorrow may read it.
-
-&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: &quot;Leave a note&quot; requires a backend text-submission + moderation queue in production. Cannot be built natively in Twine — this passage is a placeholder for that flow.&lt;/div&gt;
-
-[[Leave a note-&gt;Leave Note]]
-[[Not tonight-&gt;Receive Note]]</tw-passagedata>
-<tw-passagedata pid="26" name="Leave Note" tags="" x="100" y="1100">&lt;div class=&quot;dev-note&quot;&gt;NOTE FOR DEV: insert text input here in production build. In this prototype, treat this as a placeholder screen.&lt;/div&gt;
-
-Thank you. Your words may be exactly what someone else needs tomorrow night.
-
-[[Continue-&gt;Receive Note]]</tw-passagedata>
-<tw-passagedata pid="27" name="Receive Note" tags="" x="300" y="1100">A note from another AMIO companion:
-
-&quot;You&#x27;ve survived every hard day so far.&quot;
-
-[[Goodnight-&gt;Goodnight]]</tw-passagedata>
-<tw-passagedata pid="28" name="Goodnight" tags="" x="500" y="1100">🌙 Goodnight.
-
-I&#x27;ll be here tomorrow, whenever you&#x27;re ready.</tw-passagedata>
-<tw-passagedata pid="29" name="Mobile Setup" tags="" x="700" y="1100">### How to save AMIO Afterglow to your phone
-
-To access this experience easily every day:
-
-**On iPhone (Safari):**
-1. Tap the **Share** button (the square with an arrow pointing up).
-2. Scroll down and tap **Add to Home Screen**.
-3. Tap **Add** in the top right corner.
-
-**On Android (Chrome):**
-1. Tap the **three dots** in the top right corner.
-2. Tap **Install App** or **Add to Home Screen**.
-
-Once added, AMIO Afterglow will appear as an icon on your home screen and open in full-screen mode, just like a native app.
-
-[[Back to the start-&gt;Start]]</tw-passagedata>
-</tw-storydata>
-</body>
-</html>
+document.getElementById('clearTop').addEventListener('click',clearAll);render();
+})();
+</script></body></html>
