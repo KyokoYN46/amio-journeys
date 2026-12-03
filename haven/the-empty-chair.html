@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#31483e"><meta name="description" content="AMIO Haven — Missing someone who is no longer there">
+<title>The Empty Chair · AMIO Haven</title>
+<style>
+:root{--forest:#233d32;--forest2:#345343;--sage:#7e9a82;--cream:#f8f7f1;--paper:#fffefa;--ink:#283a30;--quiet:#64736a;--line:#dce5dc;--gold:#e2bd80;--shadow:0 18px 50px rgba(32,59,41,.09)}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--cream)}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -18%,#fff9e7 0%,#f8f7f1 47%,#f1f4ed 100%);min-height:100svh}
+button,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #a3bda5;outline-offset:3px}
+.shell{max-width:760px;margin:auto;padding:25px 22px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{color:var(--forest);font-size:20px;font-weight:650;letter-spacing:.26em;line-height:1}
+.brand small{display:block;letter-spacing:.20em;font-size:9px;font-weight:500;margin-top:11px}
+.toplink{font-size:12px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--forest2);padding:9px 12px;border-radius:25px}
+.progress-track{height:3px;background:#e6eadf;border-radius:4px;overflow:hidden;margin-bottom:28px}
+.progress{height:100%;width:15%;background:#93aa91;transition:width .35s ease}
+.hero{position:relative;height:175px;border-radius:15px 15px 0 0;overflow:hidden;background:linear-gradient(180deg,#e6eddf 0%,#f3e9ce 69%,#f5eade 100%)}
+.hero:after{content:"";position:absolute;inset:auto -10% 0 -10%;height:57px;background:#d4ded1;border-radius:55% 55% 0 0 / 90% 90% 0 0;transform:translateY(14px)}
+.hero:before{content:"";position:absolute;inset:auto -3% -16px -3%;height:52px;background:#b4c7b4;border-radius:60% 45% 0 0 / 100% 100% 0 0;z-index:2;opacity:.74}
+.sun{height:95px;width:95px;border-radius:50%;position:absolute;left:50%;top:32px;transform:translateX(-50%);background:#f8dc9a;box-shadow:0 0 55px 30px rgba(255,240,177,.65)}
+.sun-haze{position:absolute;width:240px;height:100px;left:50%;bottom:12px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(251,244,207,.8),transparent 65%)}
+.hero-label{position:absolute;z-index:3;left:26px;bottom:14px;color:#294b3b;font-size:10px;letter-spacing:.18em;font-weight:700}
+.sheet{background:var(--paper);border:1px solid #e7e9e1;border-top:none;border-radius:0 0 15px 15px;box-shadow:var(--shadow);padding:33px clamp(23px,6vw,57px) 31px}
+.eyebrow{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.18em;color:#829580;margin:0 0 10px}
+h1{font:normal clamp(30px,5vw,42px)/1.19 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 24px;color:var(--forest)}
+.story{margin-bottom:24px;white-space:normal}
+.story p{margin:0 0 15px;font-size:16px;line-height:1.83}
+.story p:last-child{margin-bottom:0}
+.story p:first-child{font-size:17px}
+.input-section{margin:23px 0 18px;padding:19px 19px 17px;border:1px solid var(--line);background:#f7f9f4;border-radius:13px}
+.input-label{display:block;color:var(--forest);font-size:14px;font-weight:600;line-height:1.5;margin-bottom:11px}
+.optional{color:#87958b;font-size:11px;font-weight:500;margin-left:5px}
+textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #cad7c9;padding:13px 14px;border-radius:9px;background:#fff;color:var(--ink);line-height:1.65;font-size:14px}
+textarea::placeholder{color:#8e9c92}
+.field-hint{color:#819184;font-size:11px;margin-top:9px}
+.choice-group{display:flex;flex-direction:column;gap:11px;margin-top:20px}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #d7e2d5;border-radius:9px;background:#f9faf7;padding:13px 17px;color:#345342;transition:background .15s,border-color .15s,transform .15s}
+.choice:hover{background:#eaf1e7;border-color:#9cb59c;transform:translateY(-1px)}
+.choice.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+.choice.primary:hover{background:#335844}
+.arrow{font-size:20px;font-weight:300;line-height:1}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+.nav button,.minor-btn{font-size:12px;color:var(--forest2);background:none;border:none;text-decoration:underline;text-decoration-color:#aebcb0;text-underline-offset:4px;padding:4px}
+.page-foot{margin-top:22px;text-align:center;font-size:11px;line-height:1.7;color:#87968a}
+.ending-card{background:#eff4eb;border-radius:12px;padding:18px 20px;margin:0 0 24px;border:1px solid #d9e5d7}
+.ending-card small{display:block;letter-spacing:.1em;color:#6d866f;text-transform:uppercase;font-size:10px;font-weight:700}
+.ending-card strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;color:#284f39;margin-top:5px}
+.finish-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.finish-actions button{border-radius:9px;padding:11px 14px;background:#f2f5ef;color:var(--forest);border:1px solid #ccdacb;font-size:13px}
+.finish-actions .main{background:var(--forest);border-color:var(--forest);color:white}
+#message{min-height:20px;font-size:12px;color:#587b5a;margin-top:9px}
+.breath-card{border:1px solid #e1e8db;border-radius:12px;padding:18px 16px;background:#fbfcf8;margin:12px 0 19px;text-align:center}
+.breath-circle{width:89px;height:89px;border-radius:50%;background:radial-gradient(circle at 42% 36%,#dbe9d5,#8da98e);margin:14px auto 12px;transform:scale(.8);transition:transform 2s ease-in-out;box-shadow:0 0 0 9px rgba(166,195,161,.12)}
+.breath-timer{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.08em;color:#47674e}
+.breath-caption{font-size:12px;color:var(--quiet)}
+.breath-action{border:1px solid #cedccc;border-radius:20px;padding:7px 17px;background:#fff;color:#345342;font-size:13px;margin-top:12px}
+@media(max-width:500px){.shell{padding:18px 12px 30px}.top{margin:0 5px 17px}.hero{height:142px}.sun{height:77px;width:77px;top:26px}.sheet{padding:28px 22px}.story p{font-size:15px}.input-section{padding:16px 13px}.choice{padding:13px 14px}.nav{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+:root{--forest:#31483e;--forest2:#496456;--sage:#96aa9c;--cream:#f5f2ed;--paper:#fffefa;--ink:#304438;--quiet:#697e73;--line:#dfE5dd;--gold:#dec39f;--shadow:0 18px 50px rgba(39,53,46,.10)}
+html{background:var(--cream)}
+body{background:radial-gradient(ellipse at 50% -18%, #f8f2e9 0%, #f5f2ed 58%, #eef2ed 100%)}
+.hero{background:linear-gradient(180deg,var(--sky));}
+.hero:after{background:var(--hill);opacity:.80}
+.hero:before{background:var(--hill2);opacity:.92}
+.sun{top:25px;left:67%;height:81px;width:81px;background:var(--hue);box-shadow:0 0 47px 17px color-mix(in srgb,var(--hue) 50%, transparent)}
+.sun-haze{background:radial-gradient(ellipse,color-mix(in srgb,var(--hue) 60%,transparent),transparent 72%);bottom:10px}
+.hero-label{color:#293e38;background:rgba(249,248,242,.50);padding:4px 8px;border-radius:5px;bottom:12px;left:18px}
+.eyebrow{color:#7c9386}
+.input-section{background:#f6f8f3}
+.choice{background:#fafbf8}.choice:hover{background:#edf3ea}
+.page-foot{margin-bottom:7px}
+.ending-card{margin:12px 0 20px}
+.ending-card strong{font-size:22px;line-height:1.38}
+.quiet-card{border:1px solid var(--line);border-radius:12px;background:#f7f9f4;text-align:center;padding:18px 16px;margin:12px 0 18px}
+.quiet-orb{width:64px;height:64px;border-radius:50%;margin:7px auto 15px;background:radial-gradient(circle at 37% 32%,#f3e7d9,#b3c6b4);box-shadow:0 0 0 11px rgba(160,190,169,.14)}
+.quiet-caption{font-size:12px;color:var(--quiet)}
+.quiet-time{font-size:24px;letter-spacing:.09em;font-variant-numeric:tabular-nums;color:var(--forest2);margin:5px 0}
+.quiet-card button,.letter-tools button{border:1px solid #ccdacb;border-radius:20px;padding:7px 17px;background:#fffefa;color:var(--forest2);font-size:13px;margin-top:11px}
+.letter-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.letter-tools button{margin:0}
+.micro-status{font-size:12px;color:#5d8065;margin-top:7px;min-height:17px}
+.haven-home{font-size:12px;color:var(--forest2);text-decoration:none;padding:7px 0}
+.haven-home:hover{text-decoration:underline}
+.top-actions{display:flex;align-items:center;gap:13px}
+button:disabled{opacity:.6;cursor:default}
+@media(max-width:500px){.top-actions{gap:2px;flex-direction:column;align-items:flex-end}.brand small{white-space:nowrap;font-size:8px;letter-spacing:.12em}.toplink{padding:7px 10px;font-size:11px}.haven-home{font-size:11px}.hero-label{font-size:9px}.sheet{padding-bottom:26px}}
+@media(prefers-reduced-motion:reduce){.quiet-orb{transition:none!important}}
+
+:root{--hue:#e6c89c;--sky:#9ea6a1, #d0bdac, #e9d9c3;--hill:#a8a99a;--hill2:#849689}
+
+.scene-mark{position:absolute;right:11%;bottom:25px;width:130px;height:88px;z-index:1;opacity:.55;pointer-events:none}
+@media(max-width:500px){.scene-mark{right:6%;width:110px;height:70px;bottom:18px}}
+.haven-rays{position:absolute;inset:0;pointer-events:none;opacity:.5;background:radial-gradient(circle at 73% 46%,rgba(255,249,222,.25),transparent 28%)}
+.haven-rays:before{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;top:19%;left:19%;box-shadow:48px 37px 0 #fdf9ea,175px 5px 0 #fbf5e6,334px 41px 0 #fff7e2,442px 12px 0 #fff7e2}
+@media(max-width:500px){.haven-rays:before{box-shadow:48px 37px 0 #fdf9ea,175px 5px 0 #fbf5e6,280px 41px 0 #fff7e2}}
+</style></head><body>
+<div class="shell"><header class="top"><div class="brand" aria-label="AMIO">AMIO<small>WHERE COMFORT TAKES FORM</small></div><div class="top-actions"><a class="haven-home" href="index.html">All Haven Journeys</a><button class="toplink" id="clearTop" type="button">Clear my responses</button></div></header>
+<div class="progress-track" aria-hidden="true"><div class="progress" id="progress"></div></div>
+<div class="hero" aria-hidden="true"><div class="sun-haze"></div><div class="sun"></div><svg class="scene-mark" viewBox="0 0 128 88" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke="#4b665c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="44" y="21" width="33" height="34" rx="4"/><path d="M41 54h41 M48 57v18 M74 57v18 M31 75h63"/></g></svg><div class="haven-rays"></div><div class="hero-label">AMIO JOURNEYS · HAVEN</div></div>
+<main class="sheet" id="main" aria-live="polite" aria-atomic="true"></main>
+<div class="page-foot">You do not have to feel better to be welcome here.<br>Your writing stays in this browser tab. Nothing is sent to AMIO.</div></div>
+<script id="journey-data" type="application/json">{"slug": "the-empty-chair", "name": "The Empty Chair", "purpose": "Missing someone who is no longer there", "start": "A Familiar Room", "scenes": {"A Familiar Room": {"lines": ["A familiar room waits in the late-afternoon light. A cup sits on the table. A chair is empty.", "The Cat stretches out on the windowsill. She does not climb into the chair or pretend it is not empty.", "Some absences make themselves known in the smallest routines.", "What would help you be here?"], "choices": [{"label": "Remember something ordinary about them", "next": "The Familiar Detail"}, {"label": "Notice what feels different now", "next": "The Changed Room"}, {"label": "Sit with the empty chair", "next": "The Place Beside It"}], "fields": [], "tool": null, "title": null}, "The Familiar Detail": {"lines": ["Sunlight rests on the arm of the chair. The Cat looks up, as if listening.", "Perhaps you remember the way they sat, the sound of their footsteps, or something they always said.", "Where would you like to begin?"], "choices": [{"label": "A tiny detail I miss", "next": "The Smallest Detail"}, {"label": "A shared everyday ritual", "next": "The Ritual We Had"}], "fields": [], "tool": null, "title": null}, "The Smallest Detail": {"lines": ["Big memories are not always the ones we reach for. Sometimes it is the way someone stirred their tea or found the remote.", "You can set one small detail beside the chair and let it be enough."], "choices": [{"label": "Stay with that memory", "next": "The Chair and the Memory"}], "fields": [{"id": "reflection", "label": "What tiny, ordinary thing about them do you remember?", "placeholder": "I remember the way you…"}], "tool": null, "title": null}, "The Ritual We Had": {"lines": ["The room seems to remember its routines: a certain hour, a familiar question, a place set at the table.", "You need not recreate the ritual. You can simply acknowledge that it mattered."], "choices": [{"label": "Stay with that memory", "next": "The Chair and the Memory"}], "fields": [{"id": "reflection", "label": "What did you used to do together that you miss?", "placeholder": "We always used to…"}], "tool": null, "title": null}, "The Changed Room": {"lines": ["You notice how the room has changed. Maybe the objects are the same, but the silence sounds different.", "The Cat moves closer without asking you to say anything.", "Would you like to name what has changed, or imagine a small kindness for today?"], "choices": [{"label": "Name what is different", "next": "What Has Changed"}, {"label": "Create a gentler moment today", "next": "A Small New Ritual"}], "fields": [], "tool": null, "title": null}, "What Has Changed": {"lines": ["Absence can show up at breakfast, at birthdays, and in quiet moments when you turn to speak.", "You may say how it is. There is no requirement to find a silver lining."], "choices": [{"label": "Take this moment with me", "next": "A Room for Both"}], "fields": [{"id": "reflection", "label": "Where do you notice their absence most?", "placeholder": "I miss you most when…"}], "tool": null, "title": null}, "A Small New Ritual": {"lines": ["A new ritual does not replace an old one, and it does not have to make the loss feel easier.", "It might be opening the window, making tea, or keeping one memory nearby."], "choices": [{"label": "Take this moment with me", "next": "A Room for Both"}], "fields": [{"id": "reflection", "label": "Is there a small gesture that might bring comfort today?", "placeholder": "Perhaps today I could…"}], "tool": null, "title": null}, "The Place Beside It": {"lines": ["You sit in the chair beside the empty one. The Cat curls up nearby.", "Nothing needs to happen here.", "Would you like a quiet minute or a few words?"], "choices": [{"label": "A quiet minute, please", "next": "The Quiet Sitting"}, {"label": "A few words to the empty chair", "next": "Speaking into the Room"}], "fields": [], "tool": null, "title": null}, "The Quiet Sitting": {"lines": ["The clock moves on. The room stays still.", "You can miss someone without making a lesson out of it. Let the minutes be ordinary."], "choices": [{"label": "I’m ready to leave the room", "next": "The Chair Can Wait"}], "fields": [], "tool": "quiet", "title": null}, "Speaking into the Room": {"lines": ["There is no audience. Just the room, the chair, and whatever you need to name.", "You may speak to the person, to the room, or to yourself."], "choices": [{"label": "I’m ready to leave the room", "next": "The Chair Can Wait"}], "fields": [{"id": "reflection", "label": "What would you say if you could speak into this room?", "placeholder": "I wish I could tell you…"}], "tool": null, "title": null}, "The Chair and the Memory": {"lines": ["The light shifts across the floor. The chair remains empty, but the memory has had a place to rest.", "The Cat blinks slowly. Nothing needs to be resolved today."], "choices": [], "fields": [], "tool": null, "title": null}, "A Room for Both": {"lines": ["There is space for the life you shared and for the life you are living now.", "You do not have to choose between remembering and continuing."], "choices": [], "fields": [], "tool": null, "title": null}, "The Chair Can Wait": {"lines": ["When you stand, the Cat stays a little longer.", "You may return to the chair in your thoughts whenever you need to. You do not owe the room another word."], "choices": [], "fields": [], "tool": null, "title": null}}}</script><script>(()=>{
+'use strict';
+const data=JSON.parse(document.getElementById('journey-data').textContent);
+const passages=data.scenes, START=data.start, KEY='amio:haven:'+data.slug+':review1';
+const empty=()=>({current:START,history:[],answers:{}});
+let state=empty();
+try{const saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved && passages[saved.current] && saved.answers && typeof saved.answers==='object'){state={...empty(),...saved};}}catch(e){}
+const main=document.getElementById('main');
+const progress=document.getElementById('progress');
+const node=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt!==undefined)e.textContent=txt;return e;};
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+let tick=null;
+function clearTimer(){if(tick!==null){clearInterval(tick);tick=null;}}
+function stage(k){const scene=passages[k];return k===START?15:scene.choices.length===0?100:scene.choices.length>1?40:75;}
+function toTop(){window.scrollTo({top:0,behavior:'instant'});}
+function go(next){if(!passages[next])return;clearTimer();state.history.push(state.current);state.current=next;save();render();toTop();}
+function back(){if(!state.history.length)return;clearTimer();state.current=state.history.pop();save();render();toTop();}
+function startOtherPath(){clearTimer();state.current=START;state.history=[];save();render();toTop();}
+function clearAll(){if(!window.confirm('Clear your Haven responses and begin this Journey again?'))return;clearTimer();state=empty();save();render();toTop();}
+function copyText(text, status){
+ const success=()=>{status.textContent='Copied to your clipboard.';};
+ const fallback=()=>{const t=node('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();status.textContent=ok?'Copied to your clipboard.':'Copying is blocked by this browser; select and copy your writing manually.';};
+ if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(success).catch(fallback);}else fallback();
+}
+function responseValue(passage,id='reflection'){return (state.answers[passage]&&state.answers[passage][id])||'';}
+function responseField(sceneName,field){
+ const section=node('div','input-section');
+ const label=node('label','input-label',field.label);const id='answer-'+sceneName.replace(/[^a-z0-9]/gi,'-')+'-'+field.id;
+ label.htmlFor=id;label.append(node('span','optional','optional'));section.append(label);
+ const area=node('textarea');area.id=id;area.rows=field.label.length>105?4:3;area.maxLength=6500;
+ area.placeholder=field.placeholder||'Write here, if you’d like…';area.value=responseValue(sceneName,field.id);
+ area.addEventListener('input',()=>{state.answers[sceneName]??={};state.answers[sceneName][field.id]=area.value;save();});
+ section.append(area,node('div','field-hint','Your words are for you. Leave this blank if you prefer.'));
+ return section;
+}
+function timerCard(type){
+ const quiet=type==='quiet',total=quiet?60:120;
+ const card=node('div',quiet?'quiet-card':'breath-card');
+ card.append(node('div',quiet?'quiet-caption':'breath-caption',quiet?'An optional quiet minute':'An optional two-minute breathing pause'));
+ const orb=node('div',quiet?'quiet-orb':'breath-circle');orb.setAttribute('aria-hidden','true');card.append(orb);
+ let seconds=total;
+ const time=node('div',quiet?'quiet-time':'breath-timer',quiet?'01:00':'02:00');time.setAttribute('role','timer');card.append(time);
+ const hint=node('div',quiet?'quiet-caption':'breath-caption',quiet?'You may sit without doing anything.':'Breathe comfortably; do not hold your breath unless it feels natural.');card.append(hint);
+ const btn=node('button',quiet?'':'breath-action','Begin when ready');btn.type='button';
+ const update=()=>{time.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(!quiet){const cycle=(total-seconds)%10;hint.textContent=cycle<4?'Breathe in, gently': 'Let the breath leave slowly';orb.style.transform='scale('+(cycle<4?1.04:.85)+')';}};
+ btn.addEventListener('click',()=>{if(tick!==null){clearTimer();seconds=total;update();btn.textContent='Begin when ready';return;}if(seconds===0)seconds=total;btn.textContent='Reset pause';update();tick=setInterval(()=>{seconds=Math.max(0,seconds-1);update();if(seconds===0){clearTimer();btn.textContent='Begin again';hint.textContent=quiet?'Your quiet minute is yours. Continue when you wish.':'The pause is complete. Continue when you wish.';}},1000);});
+ card.append(btn);return card;
+}
+function letterButtons(sceneName, scene){
+ const holder=node('div','letter-tools');const status=node('div','micro-status');status.setAttribute('role','status');status.style.width='100%';
+ const copy=node('button',null,'Copy these words');copy.type='button';copy.addEventListener('click',()=>{const v=responseValue(sceneName).trim();if(!v){status.textContent='Write something first, if you wish.';return;}copyText(v,status);});
+ holder.append(copy);
+ if(scene.tool==='release'){
+  const release=node('button',null,'Clear my unsent letter');release.type='button';release.addEventListener('click',()=>{
+   const names=['A Letter Without an Address','I Wish You Knew'];const count=names.filter(n=>responseValue(n).trim()).length;
+   if(!count){status.textContent='There is no unsent letter to clear.';return;}
+   if(!window.confirm('Permanently clear your unsent letter from this browser tab? You can copy it first.'))return;
+   names.forEach(n=>{if(state.answers[n])delete state.answers[n].reflection;});save();status.textContent='Your unsent letter has been cleared from this Journey.';
+  });holder.append(release);
+ }
+ holder.append(status);return holder;
+}
+function allResponses(){const out=[];for(const [sceneName,answers] of Object.entries(state.answers)){
+ const scene=passages[sceneName];if(!scene)continue;
+ for(const f of scene.fields){const answer=(answers[f.id]||'').trim();if(answer)out.push(sceneName+' — '+f.label+'\n'+answer);}
+ }
+ return 'AMIO Haven — '+data.name+'\n\n'+(out.length?out.join('\n\n'):'No written reflections on this visit.');
+}
+function render(){
+ clearTimer();const k=state.current,scene=passages[k];main.replaceChildren();progress.style.width=stage(k)+'%';
+ const ending=scene.choices.length===0;
+ main.append(node('p','eyebrow',k===START?'A PLACE TO ARRIVE':ending?'A MOMENT TO CARRY':'YOUR HAVEN JOURNEY'));
+ main.append(node('h1',null,k===START?data.name:(scene.title||k)));
+ const story=node('div','story');scene.lines.forEach(line=>story.append(node('p',null,line)));main.append(story);
+ if(scene.tool==='breath'||scene.tool==='quiet')main.append(timerCard(scene.tool));
+ scene.fields.forEach(field=>main.append(responseField(k,field)));
+ if(scene.tool==='letter')main.append(letterButtons(k,scene));
+ if(scene.tool==='release'){
+  const holder=node('div','letter-tools');const status=node('div','micro-status');status.style.width='100%';status.setAttribute('role','status');
+  const release=node('button',null,'Clear my unsent letter');release.type='button';release.addEventListener('click',()=>{
+    const names=['A Letter Without an Address','I Wish You Knew'];const count=names.filter(n=>responseValue(n).trim()).length;
+    if(!count){status.textContent='No unsent letter has been written.';return;}
+    if(!confirm('Permanently clear your letter? Consider copying it first.'))return;
+    names.forEach(n=>{if(state.answers[n])delete state.answers[n].reflection;});save();status.textContent='Your letter has been cleared from this browser tab.';
+  });holder.append(release,status);main.append(holder);
+ }
+ if(scene.choices.length){const group=node('div','choice-group');scene.choices.forEach(c=>{
+  const last=scene.choices.length===1;
+  const b=node('button','choice'+(last?' primary':''));b.type='button';b.append(node('span',null,c.label),node('span','arrow','→'));
+  b.addEventListener('click',()=>go(c.next));group.append(b);
+ });main.append(group);}
+ if(ending){
+  const final=node('div','ending-card');final.append(node('small',null,'HAVEN · FOR THE HEAVY-HEARTED'),node('strong',null,'You may leave this moment just as you are.'));main.append(final);
+  const actions=node('div','finish-actions');const copy=node('button','main','Copy my reflections');copy.type='button';const other=node('button',null,'Explore another path');other.type='button';const message=node('div');message.id='message';message.setAttribute('role','status');
+  copy.addEventListener('click',()=>copyText(allResponses(),message));other.addEventListener('click',startOtherPath);actions.append(copy,other);main.append(actions,message);
+ }
+ const nav=node('div','nav');const backButton=node('button',null,'← Back');backButton.type='button';backButton.hidden=!state.history.length;backButton.addEventListener('click',back);nav.append(backButton,node('span'));main.append(nav);
+}
+document.getElementById('clearTop').addEventListener('click',clearAll);
+render();
+})();</script></body></html>
